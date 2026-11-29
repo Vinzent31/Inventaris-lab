@@ -15,13 +15,14 @@ return new class extends Migration
             $table->integer('jumlah_barang');
             $table->string('kondisi_barang', 50);
 
-            $table->integer('id_ruang')->nullable();
+            // Foreign key ke tabel ruang
+            $table->unsignedInteger('id_ruang')->nullable();
 
             $table->foreign('id_ruang')
-                  ->references('id_ruang')
-                  ->on('ruang')
-                  ->nullOnDelete()
-                  ->cascadeOnUpdate();
+                ->references('id_ruang')
+                ->on('ruang')
+                ->nullOnDelete()
+                ->cascadeOnUpdate();
         });
     }
 

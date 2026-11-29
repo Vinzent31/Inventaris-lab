@@ -13,7 +13,8 @@ return new class extends Migration
             $table->increments('id_peminjaman');
             $table->string('nama_peminjam', 100);
 
-            $table->integer('id_barang')->nullable();
+            // Foreign key ke tabel barang
+            $table->unsignedInteger('id_barang')->nullable();
 
             $table->integer('jumlah_barang');
             $table->dateTime('waktu_peminjaman');

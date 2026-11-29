@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Models;
+
 use Illuminate\Database\Eloquent\Model;
 
 class Ruang extends Model
@@ -14,4 +15,9 @@ class Ruang extends Model
     protected $fillable = [
         'nama_ruangan',
     ];
+
+    public function barang()
+    {
+        return $this->hasMany(Barang::class, 'id_ruang', 'id_ruang');
+    }
 }

@@ -12,7 +12,8 @@ return new class extends Migration
         Schema::create('pengembalian', function (Blueprint $table) {
             $table->increments('id_pengembalian');
 
-            $table->integer('id_peminjaman')->nullable();
+            // Foreign key ke tabel peminjaman
+            $table->unsignedInteger('id_peminjaman')->nullable();
 
             $table->dateTime('waktu_pengembalian');
             $table->string('kondisi_barang', 50);
