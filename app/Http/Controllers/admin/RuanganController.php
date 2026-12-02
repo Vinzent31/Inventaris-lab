@@ -22,21 +22,29 @@ class RuanganController extends Controller
 
         $search = trim((string) $request->query('q', ''));
         $kondisi = trim((string) $request->query('kondisi', ''));
+        $filterRuang = $request->query('ruangan');
+
+        $perPage = (int) $request->query('per_page', 10);
+        if (!in_array($perPage, [5, 10, 15, 25, 50], true)) {
+            $perPage = 10;
+        }
 
         $aset = Barang::with('ruang')
-            ->where('id_ruang', $ruanganAktif)
+            ->when(!empty($filterRuang), function ($query) use ($ruanganAktif) {
+                $query->where('id_ruang', $ruanganAktif);
+            })
             ->when($kondisi !== '', function ($query) use ($kondisi) {
                 $query->where('kondisi_barang', $kondisi);
             })
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('nama_barang', 'like', "%{$search}%")
-                      ->orWhere('kondisi_barang', 'like', "%{$search}%")
-                      ->orWhere('jumlah_barang', 'like', "%{$search}%");
+                    ->orWhere('kondisi_barang', 'like', "%{$search}%")
+                    ->orWhere('jumlah_barang', 'like', "%{$search}%");
                 });
             })
-            ->orderByDesc('id_barang')
-            ->paginate(7)
+            ->orderBy('id_barang', 'asc')
+            ->paginate($perPage)
             ->appends($request->query());
 
         $items = $aset;

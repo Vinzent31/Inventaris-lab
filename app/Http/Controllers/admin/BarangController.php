@@ -18,24 +18,24 @@ class BarangController extends Controller
         $idRuang = $request->query('id_ruang', '');
 
         $items = Barang::with('ruang')
-            ->when($idRuang !== '', function ($query) use ($idRuang) {
-                $query->where('id_ruang', (int) $idRuang);
-            })
-            ->when($kondisi !== '', function ($query) use ($kondisi) {
-                $query->where('kondisi_barang', $kondisi);
-            })
-            ->when($search !== '', function ($query) use ($search) {
-                $query->where(function ($q) use ($search) {
-                    $q->where('nama_barang', 'like', "%{$search}%")
-                      ->orWhere('kondisi_barang', 'like', "%{$search}%")
-                      ->orWhereHas('ruang', function ($rq) use ($search) {
-                          $rq->where('nama_ruangan', 'like', "%{$search}%");
-                      });
+        ->when($idRuang !== '', function ($query) use ($idRuang) {
+            $query->where('id_ruang', (int) $idRuang);
+        })
+        ->when($kondisi !== '', function ($query) use ($kondisi) {
+            $query->where('kondisi_barang', $kondisi);
+        })
+        ->when($search !== '', function ($query) use ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('nama_barang', 'like', "%{$search}%")
+                ->orWhere('kondisi_barang', 'like', "%{$search}%")
+                ->orWhereHas('ruang', function ($rq) use ($search) {
+                    $rq->where('nama_ruangan', 'like', "%{$search}%");
                 });
-            })
-            ->orderByDesc('id_barang')
-            ->paginate(10)
-            ->appends($request->query());
+            });
+        })
+        ->orderBy('id_barang', 'asc')
+        ->paginate(10)
+        ->appends($request->query());
 
         $totalBarang = Barang::count();
         $totalUnit = (int) Barang::sum('jumlah_barang');

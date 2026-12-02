@@ -34,7 +34,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::delete('/barang/{id}', [BarangController::class, 'destroy'])
         ->name('barang.destroy');
 
-    // Alias route aset lama (satu blok saja agar tidak duplikat)
+    // Alias route aset lama
     Route::post('/aset', [BarangController::class, 'store'])
         ->name('aset.store');
 
@@ -44,7 +44,25 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::delete('/aset/{id}', [BarangController::class, 'destroy'])
         ->name('aset.destroy');
 
-    // Route peminjaman dari Dashboard
+    // Peminjaman
+    Route::get('/peminjaman', [PeminjamanController::class, 'index'])
+        ->name('peminjaman.index');
+
+    Route::get('/peminjaman/create', [PeminjamanController::class, 'create'])
+        ->name('peminjaman.create');
+
     Route::post('/peminjaman', [PeminjamanController::class, 'store'])
         ->name('peminjaman.store');
+
+    Route::patch('/peminjaman/{peminjaman}/approve', [PeminjamanController::class, 'approve'])
+        ->name('peminjaman.approve');
+
+    Route::patch('/peminjaman/{peminjaman}/tolak', [PeminjamanController::class, 'tolak'])
+        ->name('peminjaman.tolak');
+
+    Route::patch('/peminjaman/{peminjaman}/setujui', [PeminjamanController::class, 'setujui'])
+        ->name('peminjaman.setujui');
+
+    Route::patch('/peminjaman/{peminjaman}/kembalikan', [PeminjamanController::class, 'kembalikan'])
+        ->name('peminjaman.kembalikan');
 });
