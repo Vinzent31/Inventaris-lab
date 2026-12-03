@@ -15,8 +15,6 @@ class Barang extends Model
         'nama_barang',
         'jumlah_barang',
         'kondisi_barang',
-        'keterangan_barang',
-        'kode_barang',
     ];
 
     public function ruang()

@@ -1,9 +1,13 @@
+
 @extends('admin.layouts.app')
 
 @section('title', 'Data Barang')
 
 @push('styles')
 <style>
+    /* ==============================
+       PAGE HEADER
+    ============================== */
     .page-header-bar {
         display: flex;
         justify-content: space-between;
@@ -27,43 +31,135 @@
         margin: 3px 0 0;
     }
 
+    /* ==============================
+       ALERT
+    ============================== */
+    .custom-alert {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 15px;
+        margin-bottom: 18px;
+        border-radius: 11px;
+        border: 1px solid #a7f3d0;
+        background: #ecfdf5;
+        color: #065f46;
+        animation: alertSlide .3s ease;
+    }
+
+    .custom-alert-content {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .custom-alert-icon {
+        width: 25px;
+        height: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #d1fae5;
+        color: #059669;
+        flex-shrink: 0;
+    }
+
+    .custom-alert-close {
+        border: 0;
+        background: transparent;
+        color: #047857;
+        font-size: 17px;
+        cursor: pointer;
+    }
+
+    .custom-alert.error {
+        background: #fef2f2;
+        border-color: #fecaca;
+        color: #991b1b;
+    }
+
+    .custom-alert.error .custom-alert-icon {
+        background: #fee2e2;
+        color: #dc2626;
+    }
+
+    @keyframes alertSlide {
+        from {
+            opacity: 0;
+            transform: translateY(-6px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ==============================
+       BUTTONS
+    ============================== */
+    .header-actions {
+        display: flex !important;
+        align-items: center;
+        gap: 9px;
+        flex-wrap: wrap;
+    }
+
     .btn-export-outline {
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        color: #1e293b;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #1e293b !important;
         font-size: 12px;
         font-weight: 600;
-        padding: 8px 14px;
+        padding: 9px 14px;
         border-radius: 10px;
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
         cursor: pointer;
+        visibility: visible !important;
+        opacity: 1 !important;
+        white-space: nowrap;
+        transition: .2s;
     }
 
     .btn-export-outline:hover {
-        background: #f8fafc;
+        background: #f1f5f9 !important;
+        border-color: #94a3b8 !important;
+    }
+
+    .btn-export-outline i {
+        color: #16a34a;
     }
 
     .btn-tambah-solid {
-        background: #2563eb;
-        border: 0;
-        color: #ffffff;
-        font-size: 12px;
-        font-weight: 600;
-        padding: 8px 16px;
-        border-radius: 10px;
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 7px;
+        background: #2563eb;
+        border: 0;
+        color: white;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 9px 16px;
+        border-radius: 10px;
         cursor: pointer;
-        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+        box-shadow: 0 4px 10px rgba(37, 99, 235, .22);
+        white-space: nowrap;
     }
 
     .btn-tambah-solid:hover {
         background: #1d4ed8;
     }
 
+    /* ==============================
+       SUMMARY
+    ============================== */
     .summary-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -72,7 +168,7 @@
     }
 
     .summary-card {
-        background: #ffffff;
+        background: #fff;
         border: 1px solid #e2e8f0;
         border-radius: 14px;
         padding: 14px 16px;
@@ -80,7 +176,6 @@
         justify-content: space-between;
         align-items: center;
         gap: 10px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
     }
 
     .summary-label {
@@ -88,7 +183,7 @@
         font-weight: 700;
         color: #64748b;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
+        letter-spacing: .5px;
         margin-bottom: 4px;
     }
 
@@ -99,16 +194,11 @@
         line-height: 1.1;
     }
 
-    .summary-value span {
-        font-size: 11px;
-        font-weight: 600;
-        color: #64748b;
-    }
-
+    .summary-value span,
     .summary-value small {
         font-size: 11px;
         font-weight: 600;
-        color: #059669;
+        color: #64748b;
     }
 
     .summary-icon {
@@ -134,8 +224,11 @@
         color: #dc2626;
     }
 
+    /* ==============================
+       FILTER
+    ============================== */
     .filter-card {
-        background: #ffffff;
+        background: #fff;
         border: 1px solid #e2e8f0;
         border-radius: 14px;
         padding: 11px 14px;
@@ -172,12 +265,15 @@
         border-color: #e2e8f0;
     }
 
+    /* ==============================
+       TABLE
+    ============================== */
     .table-card {
-        background: #ffffff;
+        background: #fff;
         border: 1px solid #e2e8f0;
         border-radius: 16px;
         overflow: hidden;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 4px 14px rgba(15, 23, 42, .03);
     }
 
     .barang-table {
@@ -196,7 +292,7 @@
         font-weight: 700;
         color: #64748b;
         text-transform: uppercase;
-        letter-spacing: 0.6px;
+        letter-spacing: .6px;
         padding: 12px 16px;
         text-align: left;
     }
@@ -233,7 +329,6 @@
         background: #eff6ff;
         padding: 1px 6px;
         border-radius: 5px;
-        margin-right: 6px;
     }
 
     .item-ket-text {
@@ -304,6 +399,9 @@
         color: #dc2626;
     }
 
+    /* ==============================
+       FOOTER
+    ============================== */
     .table-footer-bar {
         padding: 12px 16px;
         display: flex;
@@ -319,117 +417,216 @@
         margin-bottom: 0;
     }
 
-    .table-footer-bar .pagination .page-link {
+    .table-footer-bar .page-link {
         padding: 4px 9px;
         font-size: 11px;
-        line-height: 1.2;
     }
 
-    @media (max-width: 900px) {
+    /* ==============================
+       RESPONSIVE
+    ============================== */
+    @media(max-width: 900px) {
         .summary-grid {
             grid-template-columns: repeat(2, 1fr);
         }
     }
 
-    @media (max-width: 576px) {
+    @media(max-width: 576px) {
         .summary-grid {
             grid-template-columns: 1fr;
+        }
+
+        .page-title {
+            font-size: 22px;
+        }
+
+        .search-box-wrap {
+            min-width: 100%;
+        }
+
+        .header-actions {
+            width: 100%;
+        }
+
+        .header-actions button {
+            flex: 1;
         }
     }
 </style>
 @endpush
 
+
 @section('content')
 
 @php
     $paginasi = $items ?? null;
-@endphp
 
-@if(session('success'))
-    <div class="alert alert-success alert-dismissible fade show py-2 px-3 small mb-3" role="alert">
-        <i class="fa-solid fa-circle-check me-1"></i> {{ session('success') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-@endif
-
-@if($errors->any())
-    <div class="alert alert-danger alert-dismissible fade show py-2 px-3 small mb-3" role="alert">
-        <ul class="mb-0 ps-3">
-            @foreach($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-@endif
-
-@php
     $totalItemCount = $totalBarang ?? 0;
     $totalUnitCount = $totalUnit ?? 0;
-    $baikCount      = $barangBaik ?? 0;
-    $masalahCount   = $barangBermasalah ?? 0;
-    $persenBaik     = $totalUnitCount > 0 ? number_format(($baikCount / $totalUnitCount) * 100, 1) : '0.0';
+    $baikCount = $barangBaik ?? 0;
+    $masalahCount = $barangBermasalah ?? 0;
+
+    $persenBaik = $totalUnitCount > 0
+        ? number_format(($baikCount / $totalUnitCount) * 100, 1)
+        : '0.0';
 @endphp
 
+
+{{-- ALERT SUCCESS --}}
+@if(session('success'))
+    <div class="custom-alert" id="successAlert">
+        <div class="custom-alert-content">
+            <div class="custom-alert-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <span>{{ session('success') }}</span>
+        </div>
+
+        <button type="button"
+                class="custom-alert-close"
+                onclick="this.closest('.custom-alert').remove()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+@endif
+
+
+{{-- ALERT ERROR --}}
+@if($errors->any())
+    <div class="custom-alert error">
+        <div class="custom-alert-content">
+            <div class="custom-alert-icon">
+                <i class="fa-solid fa-exclamation"></i>
+            </div>
+
+            <div>
+                <strong>Terjadi kesalahan!</strong>
+                <ul class="mb-0 ps-3 mt-1">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        </div>
+
+        <button type="button"
+                class="custom-alert-close"
+                onclick="this.closest('.custom-alert').remove()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+@endif
+
+
+{{-- HEADER --}}
 <div class="page-header-bar">
+
     <div>
         <h1 class="page-title">Data Barang</h1>
-        <p class="page-subtitle">Kelola dan pantau seluruh data inventaris perangkat laboratorium komputer.</p>
+        <p class="page-subtitle">
+            Kelola dan pantau seluruh data inventaris perangkat laboratorium komputer.
+        </p>
     </div>
 
-    <div class="d-flex gap-2 flex-wrap">
-        <button type="button" class="btn-export-outline" id="btnExportBarangCsv">
-            <i class="fa-solid fa-arrow-up-from-bracket"></i> Ekspor Data
+    <div class="header-actions">
+
+        {{-- TOMBOL EXPORT EXCEL --}}
+        <button type="button"
+                class="btn-export-outline"
+                id="btnExportBarangExcel">
+
+            <i class="fa-solid fa-file-excel"></i>
+            Ekspor Excel
+
         </button>
 
+        {{-- TOMBOL TAMBAH --}}
         <button type="button"
                 class="btn-tambah-solid"
                 data-bs-toggle="modal"
                 data-bs-target="#modalTambahBarang">
-            <i class="fa-regular fa-square-plus"></i> + Tambah Barang
+
+            <i class="fa-solid fa-plus"></i>
+            Tambah Barang
+
         </button>
+
     </div>
+
 </div>
 
-{{-- RINGKASAN --}}
+
+{{-- SUMMARY CARDS --}}
 <div class="summary-grid">
+
     <div class="summary-card">
         <div>
             <div class="summary-label">JENIS BARANG</div>
-            <div class="summary-value">{{ number_format($totalItemCount) }} <span>Item</span></div>
+            <div class="summary-value">
+                {{ number_format($totalItemCount) }}
+                <span>Item</span>
+            </div>
         </div>
-        <div class="summary-icon"><i class="fa-solid fa-microchip"></i></div>
-    </div>
 
-    <div class="summary-card">
-        <div>
-            <div class="summary-label">SIAP DIPAKAI / BAIK</div>
-            <div class="summary-value text-success">{{ number_format($baikCount) }} <small>({{ $persenBaik }}%)</small></div>
+        <div class="summary-icon">
+            <i class="fa-solid fa-microchip"></i>
         </div>
-        <div class="summary-icon green"><i class="fa-solid fa-circle-check"></i></div>
     </div>
 
     <div class="summary-card">
         <div>
             <div class="summary-label">TOTAL UNIT</div>
-            <div class="summary-value">{{ number_format($totalUnitCount) }} <span>Unit</span></div>
+            <div class="summary-value">
+                {{ number_format($totalUnitCount) }}
+                <span>Unit</span>
+            </div>
         </div>
-        <div class="summary-icon"><i class="fa-solid fa-layer-group"></i></div>
+
+        <div class="summary-icon">
+            <i class="fa-solid fa-layer-group"></i>
+        </div>
+    </div>
+
+    <div class="summary-card">
+        <div>
+            <div class="summary-label">KONDISI BAIK</div>
+            <div class="summary-value text-success">
+                {{ number_format($baikCount) }}
+                <small>{{ $persenBaik }}%</small>
+            </div>
+        </div>
+
+        <div class="summary-icon green">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
     </div>
 
     <div class="summary-card">
         <div>
             <div class="summary-label">PERLU SERVIS / RUSAK</div>
-            <div class="summary-value text-danger">{{ number_format($masalahCount) }} <span>Unit</span></div>
+            <div class="summary-value text-danger">
+                {{ number_format($masalahCount) }}
+                <span>Unit</span>
+            </div>
         </div>
-        <div class="summary-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+
+        <div class="summary-icon red">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
     </div>
+
 </div>
 
+
 {{-- FILTER --}}
-<form action="{{ route('admin.barang.index') }}" method="GET" class="filter-card" id="barangFilterForm">
+<form action="{{ route('admin.barang.index') }}"
+      method="GET"
+      class="filter-card"
+      id="barangFilterForm">
+
     <div class="search-box-wrap">
         <i class="fa-solid fa-magnifying-glass"></i>
+
         <input type="text"
                id="searchBarangInput"
                name="q"
@@ -439,8 +636,13 @@
                autocomplete="off">
     </div>
 
-    <select name="id_ruang" id="filterRuangSelect" class="form-select form-select-sm" style="width: 190px;">
+    <select name="id_ruang"
+            id="filterRuangSelect"
+            class="form-select form-select-sm"
+            style="width:190px;">
+
         <option value="">Semua Ruangan</option>
+
         @foreach(($ruangan ?? []) as $r)
             <option value="{{ $r->id_ruang }}"
                     data-nama-ruang="{{ strtolower($r->nama_ruangan) }}"
@@ -448,84 +650,138 @@
                 {{ $r->nama_ruangan }}
             </option>
         @endforeach
+
     </select>
 
-    <select name="kondisi" id="filterKondisiSelect" class="form-select form-select-sm" style="width: 170px;">
+    <select name="kondisi"
+            id="filterKondisiSelect"
+            class="form-select form-select-sm"
+            style="width:170px;">
+
         <option value="">Semua Kondisi</option>
-        <option value="Sangat Baik" {{ strcasecmp((string) request('kondisi'), 'Sangat Baik') === 0 ? 'selected' : '' }}>Sangat Baik</option>
-        <option value="Baik" {{ strcasecmp((string) request('kondisi'), 'Baik') === 0 ? 'selected' : '' }}>Baik</option>
-        <option value="Perlu Servis" {{ strcasecmp((string) request('kondisi'), 'Perlu Servis') === 0 ? 'selected' : '' }}>Perlu Servis</option>
-        <option value="Rusak" {{ strcasecmp((string) request('kondisi'), 'Rusak') === 0 ? 'selected' : '' }}>Rusak</option>
+        <option value="Sangat Baik" {{ request('kondisi') === 'Sangat Baik' ? 'selected' : '' }}>Sangat Baik</option>
+        <option value="Baik" {{ request('kondisi') === 'Baik' ? 'selected' : '' }}>Baik</option>
+        <option value="Perlu Servis" {{ request('kondisi') === 'Perlu Servis' ? 'selected' : '' }}>Perlu Servis</option>
+        <option value="Rusak" {{ request('kondisi') === 'Rusak' ? 'selected' : '' }}>Rusak</option>
+
     </select>
 
-    <button type="button" class="btn btn-light btn-sm border" id="btnResetFilterBarang">
-        <i class="fa-solid fa-rotate-left me-1"></i> Reset Filter
+    <button type="button"
+            class="btn btn-light btn-sm border"
+            id="btnResetFilterBarang">
+
+        <i class="fa-solid fa-rotate-left me-1"></i>
+        Reset Filter
+
     </button>
+
 </form>
 
-{{-- TABEL --}}
+
+{{-- TABLE --}}
 <div class="table-card">
+
     <div class="table-responsive">
+
         <table class="barang-table" id="barangTable">
+
             <thead>
                 <tr>
                     <th>NAMA BARANG</th>
                     <th>JUMLAH</th>
                     <th>KONDISI</th>
                     <th>RUANGAN</th>
-                    <th style="width: 110px;">AKSI</th>
+                    <th style="width:110px;">AKSI</th>
                 </tr>
             </thead>
+
             <tbody>
+
                 @forelse($items as $item)
+
                     @php
-                        $kondisiLower = strtolower((string) $item->kondisi_barang);
-                        $kondisiClass = match(true) {
-                            str_contains($kondisiLower, 'servis') => 'kondisi-servis',
-                            str_contains($kondisiLower, 'rusak')  => 'kondisi-rusak',
-                            default                               => 'kondisi-baik',
-                        };
+                        $kondisiLower = strtolower(
+                            (string) $item->kondisi_barang
+                        );
+
+                        $kondisiClass = str_contains($kondisiLower, 'servis')
+                            ? 'kondisi-servis'
+                            : (str_contains($kondisiLower, 'rusak')
+                                ? 'kondisi-rusak'
+                                : 'kondisi-baik');
+
                         $kodeInv = $item->kode_inventaris
                             ?? $item->kode_barang
-                            ?? ('INV-LAB-' . str_pad((string) $item->id_barang, 3, '0', STR_PAD_LEFT));
+                            ?? ('INV-LAB-' . str_pad(
+                                (string) $item->id_barang,
+                                3,
+                                '0',
+                                STR_PAD_LEFT
+                            ));
+
                         $ruangNama = $item->ruang->nama_ruangan ?? '-';
                         $ketBarang = $item->keterangan_barang ?? '';
                     @endphp
+
                     <tr class="barang-item-row"
-                        data-search="{{ strtolower(($item->nama_barang ?? '') . ' ' . ($kodeInv ?? '') . ' ' . ($ruangNama ?? '') . ' ' . ($item->kondisi_barang ?? '') . ' ' . ($ketBarang ?? '')) }}"
+                        data-search="{{ strtolower(($item->nama_barang ?? '') . ' ' . $kodeInv . ' ' . $ruangNama . ' ' . ($item->kondisi_barang ?? '') . ' ' . $ketBarang) }}"
                         data-id-ruang="{{ $item->id_ruang ?? '' }}"
                         data-ruang="{{ strtolower($ruangNama) }}"
                         data-kondisi="{{ strtolower((string) $item->kondisi_barang) }}">
+
+                        {{-- NAMA BARANG --}}
                         <td>
                             <div class="d-flex align-items-center gap-3">
+
                                 <div class="item-icon-box">
                                     <i class="fa-solid fa-cube"></i>
                                 </div>
+
                                 <div>
-                                    <div class="fw-bold text-dark">{{ $item->nama_barang }}</div>
+                                    <div class="fw-bold text-dark">
+                                        {{ $item->nama_barang }}
+                                    </div>
+
                                     <div class="mt-1">
-                                        <span class="item-kode-tag">{{ $kodeInv }}</span>
-                                        <span class="item-ket-text">{{ $ketBarang !== '' ? $ketBarang : ($item->jumlah_barang . ' unit') }}</span>
+                                        <span class="item-kode-tag">
+                                            {{ $kodeInv }}
+                                        </span>
+
+                                        <span class="item-ket-text">
+                                            {{ $ketBarang !== '' ? $ketBarang : ($item->jumlah_barang . ' unit') }}
+                                        </span>
                                     </div>
                                 </div>
+
                             </div>
                         </td>
+
+                        {{-- JUMLAH --}}
                         <td>
-                            <span class="pill-jumlah">{{ $item->jumlah_barang }} unit</span>
+                            <span class="pill-jumlah">
+                                {{ $item->jumlah_barang }} unit
+                            </span>
                         </td>
+
+                        {{-- KONDISI --}}
                         <td>
                             <span class="badge-kondisi {{ $kondisiClass }}">
                                 <span style="width:5px;height:5px;border-radius:50%;background:currentColor;"></span>
                                 {{ $item->kondisi_barang }}
                             </span>
                         </td>
+
+                        {{-- RUANGAN --}}
                         <td>
                             <span class="badge-ruang">
                                 <span style="width:5px;height:5px;border-radius:50%;background:#2563eb;"></span>
                                 {{ $ruangNama }}
                             </span>
                         </td>
+
+                        {{-- AKSI --}}
                         <td>
+
                             <button type="button"
                                     class="btn-icon btn-detail-barang"
                                     title="Detail barang"
@@ -535,358 +791,757 @@
                                     data-jumlah="{{ $item->jumlah_barang }}"
                                     data-kondisi="{{ $item->kondisi_barang }}"
                                     data-keterangan="{{ $ketBarang !== '' ? $ketBarang : '-' }}">
+
                                 <i class="fa-regular fa-eye"></i>
                             </button>
 
                             <button type="button"
                                     class="btn-icon btn-edit-barang"
                                     title="Edit barang"
-                                    data-id-barang="{{ $item->id_barang }}"
                                     data-url="{{ route('admin.barang.update', $item->id_barang) }}"
                                     data-id-ruang="{{ $item->id_ruang }}"
                                     data-nama-barang="{{ $item->nama_barang }}"
                                     data-jumlah-barang="{{ $item->jumlah_barang }}"
                                     data-kondisi-barang="{{ $item->kondisi_barang }}"
                                     data-keterangan-barang="{{ $ketBarang }}">
+
                                 <i class="fa-regular fa-pen-to-square"></i>
                             </button>
 
                             <form action="{{ route('admin.barang.destroy', $item->id_barang) }}"
                                   method="POST"
                                   class="d-inline"
-                                  onsubmit="return confirm('Hapus barang {{ $item->nama_barang }}?')">
+                                  onsubmit="return confirm('Hapus barang ini?')">
+
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="btn-icon hapus" title="Hapus barang">
+
+                                <button type="submit"
+                                        class="btn-icon hapus"
+                                        title="Hapus barang">
+
                                     <i class="fa-regular fa-trash-can"></i>
                                 </button>
+
                             </form>
+
                         </td>
+
                     </tr>
+
                 @empty
+
                     <tr>
-                        <td colspan="5" class="text-center py-4 text-muted">
+                        <td colspan="5"
+                            class="text-center py-4 text-muted">
                             Belum ada data barang.
                         </td>
                     </tr>
+
                 @endforelse
 
-                <tr id="emptyLiveFilterRow" style="display: none;">
-                    <td colspan="5" class="text-center py-4 text-muted">
-                        Tidak ada barang atau kode inventaris yang cocok dengan filter Anda.
+                <tr id="emptyLiveFilterRow" style="display:none;">
+                    <td colspan="5"
+                        class="text-center py-4 text-muted">
+                        Tidak ada barang yang cocok dengan filter Anda.
                     </td>
                 </tr>
+
             </tbody>
+
         </table>
+
     </div>
 
+    {{-- FOOTER --}}
     <div class="table-footer-bar">
+
         <div id="liveFooterSummary"
              data-first-item="{{ ($paginasi && method_exists($paginasi, 'firstItem')) ? ($paginasi->firstItem() ?? 0) : 0 }}"
              data-last-item="{{ ($paginasi && method_exists($paginasi, 'lastItem')) ? ($paginasi->lastItem() ?? 0) : 0 }}"
              data-total-item="{{ ($paginasi && method_exists($paginasi, 'total')) ? $paginasi->total() : 0 }}">
-            Menampilkan <strong>{{ ($paginasi && method_exists($paginasi, 'firstItem')) ? ($paginasi->firstItem() ?? 0) : 0 }} - {{ ($paginasi && method_exists($paginasi, 'lastItem')) ? ($paginasi->lastItem() ?? 0) : 0 }}</strong>
-            dari <strong>{{ ($paginasi && method_exists($paginasi, 'total')) ? $paginasi->total() : 0 }}</strong> data barang
+
+            Menampilkan
+
+            <strong>
+                {{ ($paginasi && method_exists($paginasi, 'firstItem')) ? ($paginasi->firstItem() ?? 0) : 0 }}
+                -
+                {{ ($paginasi && method_exists($paginasi, 'lastItem')) ? ($paginasi->lastItem() ?? 0) : 0 }}
+            </strong>
+
+            dari
+
+            <strong>
+                {{ ($paginasi && method_exists($paginasi, 'total')) ? $paginasi->total() : 0 }}
+            </strong>
+
+            data barang
+
         </div>
 
         @if($paginasi && method_exists($paginasi, 'links'))
             {{ $paginasi->links('pagination::bootstrap-5') }}
         @endif
+
     </div>
+
 </div>
 
-{{-- MODAL DETAIL BARANG --}}
-<div class="modal fade" id="modalDetailBarang" tabindex="-1" aria-hidden="true">
+
+{{-- MODAL DETAIL --}}
+<div class="modal fade"
+     id="modalDetailBarang"
+     tabindex="-1"
+     aria-hidden="true">
+
     <div class="modal-dialog modal-dialog-centered">
+
         <div class="modal-content">
+
             <div class="modal-header">
                 <h6 class="modal-title fw-semibold">Detail Barang</h6>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"></button>
             </div>
+
             <div class="modal-body small">
-                <div class="mb-2"><strong>Kode Inventaris:</strong> <span id="detail_kode">-</span></div>
-                <div class="mb-2"><strong>Nama Barang:</strong> <span id="detail_nama">-</span></div>
-                <div class="mb-2"><strong>Ruangan:</strong> <span id="detail_ruangan">-</span></div>
-                <div class="mb-2"><strong>Jumlah:</strong> <span id="detail_jumlah">-</span></div>
-                <div class="mb-2"><strong>Kondisi:</strong> <span id="detail_kondisi">-</span></div>
-                <div class="mb-0"><strong>Keterangan:</strong> <span id="detail_keterangan">-</span></div>
+
+                <div class="mb-2">
+                    <strong>Kode Inventaris:</strong>
+                    <span id="detail_kode">-</span>
+                </div>
+
+                <div class="mb-2">
+                    <strong>Nama Barang:</strong>
+                    <span id="detail_nama">-</span>
+                </div>
+
+                <div class="mb-2">
+                    <strong>Ruangan:</strong>
+                    <span id="detail_ruangan">-</span>
+                </div>
+
+                <div class="mb-2">
+                    <strong>Jumlah:</strong>
+                    <span id="detail_jumlah">-</span>
+                </div>
+
+                <div class="mb-2">
+                    <strong>Kondisi:</strong>
+                    <span id="detail_kondisi">-</span>
+                </div>
+
+                <div>
+                    <strong>Keterangan:</strong>
+                    <span id="detail_keterangan">-</span>
+                </div>
+
             </div>
+
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Tutup</button>
+                <button type="button"
+                        class="btn btn-secondary btn-sm"
+                        data-bs-dismiss="modal">
+                    Tutup
+                </button>
             </div>
+
         </div>
+
     </div>
 </div>
 
-{{-- MODAL TAMBAH BARANG --}}
-<div class="modal fade" id="modalTambahBarang" tabindex="-1" aria-hidden="true">
+
+{{-- MODAL TAMBAH --}}
+<div class="modal fade"
+     id="modalTambahBarang"
+     tabindex="-1"
+     aria-hidden="true">
+
     <div class="modal-dialog modal-dialog-centered">
-        <form action="{{ route('admin.barang.store') }}" method="POST" class="modal-content">
+
+        <form action="{{ route('admin.barang.store') }}"
+              method="POST"
+              class="modal-content">
+
             @csrf
+
             <div class="modal-header">
                 <h6 class="modal-title fw-semibold">Tambah Barang</h6>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"></button>
             </div>
+
             <div class="modal-body small">
+
                 <div class="mb-2">
                     <label class="form-label">Ruangan</label>
-                    <select name="id_ruang" class="form-select form-select-sm" required>
+
+                    <select name="id_ruang"
+                            class="form-select form-select-sm"
+                            required>
+
                         @foreach(($ruangan ?? []) as $r)
-                            <option value="{{ $r->id_ruang }}">{{ $r->nama_ruangan }}</option>
+                            <option value="{{ $r->id_ruang }}">
+                                {{ $r->nama_ruangan }}
+                            </option>
                         @endforeach
+
                     </select>
                 </div>
 
                 <div class="mb-2">
                     <label class="form-label">Nama Barang</label>
-                    <input type="text" name="nama_barang" class="form-control form-control-sm" required>
+
+                    <input type="text"
+                           name="nama_barang"
+                           class="form-control form-control-sm"
+                           required>
                 </div>
 
                 <div class="row g-2">
+
                     <div class="col-md-6">
                         <label class="form-label">Jumlah Barang</label>
-                        <input type="number" name="jumlah_barang" class="form-control form-control-sm" min="1" value="1" required>
+
+                        <input type="number"
+                               name="jumlah_barang"
+                               class="form-control form-control-sm"
+                               min="1"
+                               value="1"
+                               required>
                     </div>
+
                     <div class="col-md-6">
                         <label class="form-label">Kondisi Barang</label>
-                        <select name="kondisi_barang" class="form-select form-select-sm" required>
+
+                        <select name="kondisi_barang"
+                                class="form-select form-select-sm"
+                                required>
+
                             <option value="Sangat Baik">Sangat Baik</option>
                             <option value="Baik">Baik</option>
                             <option value="Perlu Servis">Perlu Servis</option>
                             <option value="Rusak">Rusak</option>
+
                         </select>
                     </div>
+
                     <div class="col-md-12 mt-2">
                         <label class="form-label">Keterangan Barang</label>
-                        <textarea name="keterangan_barang" class="form-control form-control-sm" rows="2"></textarea>
+
+                        <textarea name="keterangan_barang"
+                                  class="form-control form-control-sm"
+                                  rows="2"></textarea>
                     </div>
+
                 </div>
+
             </div>
+
             <div class="modal-footer">
-                <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Batal</button>
-                <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
+
+                <button type="button"
+                        class="btn btn-light btn-sm"
+                        data-bs-dismiss="modal">
+                    Batal
+                </button>
+
+                <button type="submit"
+                        class="btn btn-primary btn-sm">
+                    Simpan
+                </button>
+
             </div>
+
         </form>
+
     </div>
 </div>
 
-{{-- MODAL EDIT BARANG --}}
-<div class="modal fade" id="modalEditBarang" tabindex="-1" aria-hidden="true">
+
+{{-- MODAL EDIT --}}
+<div class="modal fade"
+     id="modalEditBarang"
+     tabindex="-1"
+     aria-hidden="true">
+
     <div class="modal-dialog modal-dialog-centered">
-        <form id="formEditBarang" method="POST" class="modal-content">
+
+        <form id="formEditBarang"
+              method="POST"
+              class="modal-content">
+
             @csrf
             @method('PUT')
+
             <div class="modal-header">
                 <h6 class="modal-title fw-semibold">Edit Barang</h6>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"></button>
             </div>
+
             <div class="modal-body small">
+
                 <div class="mb-2">
                     <label class="form-label">Ruangan</label>
-                    <select name="id_ruang" id="edit_id_ruang" class="form-select form-select-sm" required>
+
+                    <select name="id_ruang"
+                            id="edit_id_ruang"
+                            class="form-select form-select-sm"
+                            required>
+
                         @foreach(($ruangan ?? []) as $r)
-                            <option value="{{ $r->id_ruang }}">{{ $r->nama_ruangan }}</option>
+                            <option value="{{ $r->id_ruang }}">
+                                {{ $r->nama_ruangan }}
+                            </option>
                         @endforeach
+
                     </select>
                 </div>
 
                 <div class="mb-2">
                     <label class="form-label">Nama Barang</label>
-                    <input type="text" name="nama_barang" id="edit_nama_barang" class="form-control form-control-sm" required>
+
+                    <input type="text"
+                           name="nama_barang"
+                           id="edit_nama_barang"
+                           class="form-control form-control-sm"
+                           required>
                 </div>
 
                 <div class="row g-2">
+
                     <div class="col-md-6">
                         <label class="form-label">Jumlah Barang</label>
-                        <input type="number" name="jumlah_barang" id="edit_jumlah_barang" class="form-control form-control-sm" min="1" required>
+
+                        <input type="number"
+                               name="jumlah_barang"
+                               id="edit_jumlah_barang"
+                               class="form-control form-control-sm"
+                               min="1"
+                               required>
                     </div>
+
                     <div class="col-md-6">
                         <label class="form-label">Kondisi Barang</label>
-                        <select name="kondisi_barang" id="edit_kondisi_barang" class="form-select form-select-sm" required>
+
+                        <select name="kondisi_barang"
+                                id="edit_kondisi_barang"
+                                class="form-select form-select-sm"
+                                required>
+
                             <option value="Sangat Baik">Sangat Baik</option>
                             <option value="Baik">Baik</option>
                             <option value="Perlu Servis">Perlu Servis</option>
                             <option value="Rusak">Rusak</option>
+
                         </select>
                     </div>
+
                     <div class="col-md-12 mt-2">
                         <label class="form-label">Keterangan Barang</label>
-                        <textarea name="keterangan_barang" id="edit_keterangan_barang" class="form-control form-control-sm" rows="2"></textarea>
+
+                        <textarea name="keterangan_barang"
+                                  id="edit_keterangan_barang"
+                                  class="form-control form-control-sm"
+                                  rows="2"></textarea>
                     </div>
+
                 </div>
+
             </div>
+
             <div class="modal-footer">
-                <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Batal</button>
-                <button type="submit" class="btn btn-primary btn-sm">Update</button>
+
+                <button type="button"
+                        class="btn btn-light btn-sm"
+                        data-bs-dismiss="modal">
+                    Batal
+                </button>
+
+                <button type="submit"
+                        class="btn btn-primary btn-sm">
+                    Update
+                </button>
+
             </div>
+
         </form>
+
     </div>
 </div>
 
 @endsection
 
+
 @push('scripts')
+
+{{-- LIBRARY SHEETJS --}}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
 <script>
-    (function () {
-        const searchInput   = document.getElementById('searchBarangInput');
-        const ruangSelect   = document.getElementById('filterRuangSelect');
-        const kondisiSelect = document.getElementById('filterKondisiSelect');
-        const resetBtn      = document.getElementById('btnResetFilterBarang');
-        const emptyLiveRow  = document.getElementById('emptyLiveFilterRow');
-        const footerSummary = document.getElementById('liveFooterSummary');
+document.addEventListener('DOMContentLoaded', function () {
 
-        const initialFirst  = Number(footerSummary?.dataset.firstItem || 0);
-        const initialLast   = Number(footerSummary?.dataset.lastItem || 0);
-        const initialTotal  = Number(footerSummary?.dataset.totalItem || 0);
+    /* =====================================
+       ALERT
+    ===================================== */
 
-        function getItems() {
-            return Array.from(document.querySelectorAll('.barang-item-row'));
-        }
+    const successAlert = document.getElementById('successAlert');
 
-        function updateFooterSummary(visibleCount, hasActiveFilter) {
-            if (!footerSummary) return;
+    if (successAlert) {
+        setTimeout(() => {
+            successAlert.style.transition = 'all .4s ease';
+            successAlert.style.opacity = '0';
+            successAlert.style.transform = 'translateY(-6px)';
 
-            if (!hasActiveFilter) {
-                footerSummary.innerHTML =
-                    `Menampilkan <strong>${initialFirst} - ${initialLast}</strong> ` +
-                    `dari <strong>${initialTotal}</strong> data barang`;
-                return;
-            }
+            setTimeout(() => successAlert.remove(), 400);
+        }, 4000);
+    }
 
-            const startNum = visibleCount > 0 ? 1 : 0;
+
+    /* =====================================
+       LIVE FILTER
+    ===================================== */
+
+    const searchInput = document.getElementById('searchBarangInput');
+    const ruangSelect = document.getElementById('filterRuangSelect');
+    const kondisiSelect = document.getElementById('filterKondisiSelect');
+    const resetBtn = document.getElementById('btnResetFilterBarang');
+    const emptyLiveRow = document.getElementById('emptyLiveFilterRow');
+    const footerSummary = document.getElementById('liveFooterSummary');
+
+    const initialFirst = Number(footerSummary?.dataset.firstItem || 0);
+    const initialLast = Number(footerSummary?.dataset.lastItem || 0);
+    const initialTotal = Number(footerSummary?.dataset.totalItem || 0);
+
+    function getItems() {
+        return Array.from(
+            document.querySelectorAll('.barang-item-row')
+        );
+    }
+
+    function updateFooterSummary(visibleCount, hasActiveFilter) {
+
+        if (!footerSummary) return;
+
+        if (!hasActiveFilter) {
             footerSummary.innerHTML =
-                `Menampilkan <strong>${startNum} - ${visibleCount}</strong> ` +
-                `dari <strong>${visibleCount}</strong> data barang (terfilter)`;
+                `Menampilkan <strong>${initialFirst} - ${initialLast}</strong> ` +
+                `dari <strong>${initialTotal}</strong> data barang`;
+
+            return;
         }
 
-        function applyLiveFilter() {
-            const keyword           = (searchInput?.value || '').toLowerCase().trim();
-            const selectedRuangId   = (ruangSelect?.value || '').toString().trim();
-            const selectedRuangNama = (ruangSelect?.options[ruangSelect.selectedIndex]?.dataset?.namaRuang || '').toLowerCase().trim();
-            const selectedKondisi   = (kondisiSelect?.value || '').toLowerCase().trim();
+        footerSummary.innerHTML =
+            `Menampilkan <strong>${visibleCount > 0 ? 1 : 0} - ${visibleCount}</strong> ` +
+            `dari <strong>${visibleCount}</strong> data barang (terfilter)`;
+    }
 
-            const items = getItems();
-            let visibleCount = 0;
+    function applyLiveFilter() {
 
-            items.forEach(item => {
-                const haystack      = (item.dataset.search || '').toLowerCase();
-                const itemRuangId   = (item.dataset.idRuang || '').toString().trim();
-                const itemRuangNama = (item.dataset.ruang || '').toLowerCase().trim();
-                const itemKondisi   = (item.dataset.kondisi || '').toLowerCase().trim();
+        const keyword = (searchInput?.value || '').toLowerCase().trim();
+        const selectedRuangId = (ruangSelect?.value || '').toString().trim();
 
-                const matchKeyword = !keyword || haystack.includes(keyword);
-                const matchRuang = !selectedRuangId
-                    || itemRuangId === selectedRuangId
-                    || (selectedRuangNama && itemRuangNama.includes(selectedRuangNama));
-                const matchKondisi = !selectedKondisi || itemKondisi === selectedKondisi;
+        const selectedRuangNama = (
+            ruangSelect?.options[ruangSelect.selectedIndex]?.dataset?.namaRuang || ''
+        ).toLowerCase().trim();
 
-                const isMatch = matchKeyword && matchRuang && matchKondisi;
-                item.style.display = isMatch ? '' : 'none';
-                if (isMatch) visibleCount++;
-            });
+        const selectedKondisi = (kondisiSelect?.value || '').toLowerCase().trim();
 
-            if (emptyLiveRow) {
-                emptyLiveRow.style.display = (items.length > 0 && visibleCount === 0) ? '' : 'none';
-            }
+        const items = getItems();
+        let visibleCount = 0;
 
-            const hasActiveFilter = Boolean(keyword || selectedRuangId || selectedKondisi);
-            updateFooterSummary(visibleCount, hasActiveFilter);
-        }
+        items.forEach(item => {
 
-        searchInput?.addEventListener('input', applyLiveFilter);
-        ruangSelect?.addEventListener('change', applyLiveFilter);
-        kondisiSelect?.addEventListener('change', applyLiveFilter);
+            const haystack = (item.dataset.search || '').toLowerCase();
 
-        resetBtn?.addEventListener('click', function () {
-            if (searchInput) searchInput.value = '';
-            if (ruangSelect) ruangSelect.value = '';
-            if (kondisiSelect) kondisiSelect.value = '';
-            applyLiveFilter();
+            const itemRuangId = (item.dataset.idRuang || '').toString().trim();
+            const itemRuangNama = (item.dataset.ruang || '').toLowerCase().trim();
+            const itemKondisi = (item.dataset.kondisi || '').toLowerCase().trim();
 
-            if (window.history.replaceState) {
-                window.history.replaceState({}, '', window.location.pathname);
-            }
+            const matchKeyword = !keyword || haystack.includes(keyword);
+
+            const matchRuang =
+                !selectedRuangId ||
+                itemRuangId === selectedRuangId ||
+                (selectedRuangNama && itemRuangNama.includes(selectedRuangNama));
+
+            const matchKondisi =
+                !selectedKondisi || itemKondisi === selectedKondisi;
+
+            const isMatch = matchKeyword && matchRuang && matchKondisi;
+
+            item.style.display = isMatch ? '' : 'none';
+
+            if (isMatch) visibleCount++;
         });
 
-        if (searchInput?.value || ruangSelect?.value || kondisiSelect?.value) {
-            applyLiveFilter();
+        if (emptyLiveRow) {
+            emptyLiveRow.style.display =
+                (items.length > 0 && visibleCount === 0) ? '' : 'none';
         }
-    })();
+
+        const hasActiveFilter = Boolean(
+            keyword || selectedRuangId || selectedKondisi
+        );
+
+        updateFooterSummary(visibleCount, hasActiveFilter);
+    }
+
+    searchInput?.addEventListener('input', applyLiveFilter);
+    ruangSelect?.addEventListener('change', applyLiveFilter);
+    kondisiSelect?.addEventListener('change', applyLiveFilter);
+
+    resetBtn?.addEventListener('click', function () {
+
+        if (searchInput) searchInput.value = '';
+        if (ruangSelect) ruangSelect.value = '';
+        if (kondisiSelect) kondisiSelect.value = '';
+
+        applyLiveFilter();
+
+        window.history.replaceState({}, '', window.location.pathname);
+    });
+
+    if (searchInput?.value || ruangSelect?.value || kondisiSelect?.value) {
+        applyLiveFilter();
+    }
+
+
+    /* =====================================
+       MODAL DETAIL
+    ===================================== */
 
     const modalDetailEl = document.getElementById('modalDetailBarang');
-    const modalDetail   = modalDetailEl ? new bootstrap.Modal(modalDetailEl) : null;
+
+    const modalDetail = modalDetailEl && window.bootstrap
+        ? new bootstrap.Modal(modalDetailEl)
+        : null;
 
     document.querySelectorAll('.btn-detail-barang').forEach(btn => {
-        btn.addEventListener('click', function () {
-            document.getElementById('detail_kode').textContent       = this.dataset.kode || '-';
-            document.getElementById('detail_nama').textContent       = this.dataset.nama || '-';
-            document.getElementById('detail_ruangan').textContent    = this.dataset.ruangan || '-';
-            document.getElementById('detail_jumlah').textContent     = (this.dataset.jumlah || 0) + ' unit';
-            document.getElementById('detail_kondisi').textContent    = this.dataset.kondisi || '-';
-            document.getElementById('detail_keterangan').textContent = this.dataset.keterangan || '-';
 
-            if (modalDetail) modalDetail.show();
+        btn.addEventListener('click', function () {
+
+            document.getElementById('detail_kode').textContent =
+                this.dataset.kode || '-';
+
+            document.getElementById('detail_nama').textContent =
+                this.dataset.nama || '-';
+
+            document.getElementById('detail_ruangan').textContent =
+                this.dataset.ruangan || '-';
+
+            document.getElementById('detail_jumlah').textContent =
+                (this.dataset.jumlah || 0) + ' unit';
+
+            document.getElementById('detail_kondisi').textContent =
+                this.dataset.kondisi || '-';
+
+            document.getElementById('detail_keterangan').textContent =
+                this.dataset.keterangan || '-';
+
+            modalDetail?.show();
         });
     });
 
+
+    /* =====================================
+       MODAL EDIT
+    ===================================== */
+
     const modalEditEl = document.getElementById('modalEditBarang');
-    const modalEdit   = modalEditEl ? new bootstrap.Modal(modalEditEl) : null;
-    const formEdit    = document.getElementById('formEditBarang');
+
+    const modalEdit = modalEditEl && window.bootstrap
+        ? new bootstrap.Modal(modalEditEl)
+        : null;
+
+    const formEdit = document.getElementById('formEditBarang');
 
     function setInputValue(id, value) {
         const el = document.getElementById(id);
+
         if (el) {
             el.value = value ?? '';
         }
     }
 
     document.querySelectorAll('.btn-edit-barang').forEach(btn => {
+
         btn.addEventListener('click', function () {
+
             if (formEdit && this.dataset.url) {
                 formEdit.action = this.dataset.url;
             }
+
             setInputValue('edit_id_ruang', this.dataset.idRuang);
             setInputValue('edit_nama_barang', this.dataset.namaBarang);
             setInputValue('edit_jumlah_barang', this.dataset.jumlahBarang);
             setInputValue('edit_kondisi_barang', this.dataset.kondisiBarang);
             setInputValue('edit_keterangan_barang', this.dataset.keteranganBarang);
 
-            if (modalEdit) modalEdit.show();
+            modalEdit?.show();
         });
     });
 
+
+    /* =====================================
+       VALIDATION ERROR EDIT
+    ===================================== */
+
     @if($errors->any() && request()->isMethod('put'))
-        if (modalEdit) {
-            setInputValue('edit_id_ruang', @json(old('id_ruang')));
-            setInputValue('edit_nama_barang', @json(old('nama_barang')));
-            setInputValue('edit_jumlah_barang', @json(old('jumlah_barang')));
-            setInputValue('edit_kondisi_barang', @json(old('kondisi_barang')));
-            setInputValue('edit_keterangan_barang', @json(old('keterangan_barang')));
-            modalEdit.show();
-        }
+
+        setInputValue('edit_id_ruang', @json(old('id_ruang')));
+        setInputValue('edit_nama_barang', @json(old('nama_barang')));
+        setInputValue('edit_jumlah_barang', @json(old('jumlah_barang')));
+        setInputValue('edit_kondisi_barang', @json(old('kondisi_barang')));
+        setInputValue('edit_keterangan_barang', @json(old('keterangan_barang')));
+
+        modalEdit?.show();
+
     @endif
 
-    const btnExportCsv = document.getElementById('btnExportBarangCsv');
-    if (btnExportCsv) {
-        btnExportCsv.addEventListener('click', function () {
-            const rows = document.querySelectorAll('#barangTable tbody tr.barang-item-row');
-            const lines = ['Kode,Nama Barang,Jumlah,Kondisi,Ruangan'];
+
+    /* =====================================
+       EXPORT EXCEL
+    ===================================== */
+
+    const btnExportExcel = document.getElementById(
+        'btnExportBarangExcel'
+    );
+
+    if (btnExportExcel) {
+
+        btnExportExcel.addEventListener('click', function () {
+
+            // Periksa library Excel.
+            if (typeof window.XLSX === 'undefined') {
+
+                alert(
+                    'Library Excel belum berhasil dimuat. Periksa koneksi internet atau CDN.'
+                );
+
+                return;
+            }
+
+            const rows = document.querySelectorAll(
+                '#barangTable tbody tr.barang-item-row'
+            );
+
+            const excelData = [
+                [
+                    'No',
+                    'Kode Inventaris',
+                    'Nama Barang',
+                    'Jumlah',
+                    'Kondisi',
+                    'Ruangan',
+                    'Keterangan'
+                ]
+            ];
+
+            let nomor = 1;
+
             rows.forEach(tr => {
-                if (tr.style.display === 'none') return;
-                const kode = tr.querySelector('.item-kode-tag')?.textContent.trim();
-                if (!kode) return;
-                const nama = tr.querySelector('.fw-bold.text-dark')?.textContent.trim() || '';
-                const jml  = tr.querySelector('.pill-jumlah')?.textContent.trim() || '';
-                const kon  = tr.querySelector('.badge-kondisi')?.textContent.trim() || '';
-                const rng  = tr.querySelector('.badge-ruang')?.textContent.trim() || '';
-                lines.push(`"${kode}","${nama}","${jml}","${kon}","${rng}"`);
+
+                // Ambil hanya baris yang terlihat setelah filter.
+                if (getComputedStyle(tr).display === 'none') {
+                    return;
+                }
+
+                const kode = tr.querySelector('.item-kode-tag')
+                    ?.textContent.trim() || '-';
+
+                const nama = tr.querySelector('.fw-bold.text-dark')
+                    ?.textContent.trim() || '-';
+
+                const jumlah = tr.querySelector('.pill-jumlah')
+                    ?.textContent.trim() || '-';
+
+                const kondisi = tr.querySelector('.badge-kondisi')
+                    ?.textContent.trim() || '-';
+
+                const ruangan = tr.querySelector('.badge-ruang')
+                    ?.textContent.trim() || '-';
+
+                const keterangan = tr.querySelector('.item-ket-text')
+                    ?.textContent.trim() || '-';
+
+                excelData.push([
+                    nomor++,
+                    kode,
+                    nama,
+                    jumlah,
+                    kondisi,
+                    ruangan,
+                    keterangan
+                ]);
             });
-            const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'data-barang.csv';
-            a.click();
+
+            // Tidak ada data.
+            if (excelData.length === 1) {
+
+                alert('Tidak ada data barang yang dapat diekspor.');
+
+                return;
+            }
+
+            try {
+
+                // Buat worksheet.
+                const worksheet = XLSX.utils.aoa_to_sheet(excelData);
+
+                // Atur lebar kolom.
+                worksheet['!cols'] = [
+                    { wch: 8 },
+                    { wch: 22 },
+                    { wch: 30 },
+                    { wch: 15 },
+                    { wch: 20 },
+                    { wch: 22 },
+                    { wch: 40 }
+                ];
+
+                // Buat workbook.
+                const workbook = XLSX.utils.book_new();
+
+                XLSX.utils.book_append_sheet(
+                    workbook,
+                    worksheet,
+                    'Data Barang'
+                );
+
+                // Nama file.
+                const tanggal = new Date()
+                    .toISOString()
+                    .slice(0, 10);
+
+                const namaFile =
+                    `Laporan_Data_Barang_${tanggal}.xlsx`;
+
+                // Download Excel.
+                XLSX.writeFile(
+                    workbook,
+                    namaFile
+                );
+
+            } catch (error) {
+
+                console.error('Export Excel Error:', error);
+
+                alert('Terjadi kesalahan saat membuat file Excel.');
+            }
+
         });
     }
+
+});
 </script>
+
 @endpush

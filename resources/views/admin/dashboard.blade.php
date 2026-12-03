@@ -294,6 +294,12 @@
 @endpush
 
 @section('content')
+<div class="d-flex justify-content-end mb-3">
+    <a href="/" class="btn btn-danger btn-sm px-3">
+        <i class="fa-solid fa-right-from-bracket me-1"></i>
+        Logout
+    </a>
+</div>
     @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show py-2 px-3 small mb-3" role="alert">
             <i class="fa-solid fa-circle-check me-1"></i> {{ session('success') }}
@@ -385,16 +391,6 @@
             <div>
                 <div class="action-title">Pengembalian</div>
                 <div class="action-desc">Cek kelengkapan fisik</div>
-            </div>
-        </a>
-
-        <a href="{{ route('admin.barang.index') }}" class="action-tile">
-            <div class="action-icon">
-                <i class="fa-solid fa-qrcode"></i>
-            </div>
-            <div>
-                <div class="action-title">Scan QR / Barcode</div>
-                <div class="action-desc">Audit cepat instan</div>
             </div>
         </a>
 

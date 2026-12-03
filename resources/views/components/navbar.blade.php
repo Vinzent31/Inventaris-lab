@@ -5,11 +5,8 @@
 
         <div class="h-[68px] grid grid-cols-[1fr_auto] xl:grid-cols-[auto_1fr_auto] items-center gap-6">
 
-            <!-- ================================= -->
             <!-- LOGO -->
-            <!-- ================================= -->
-
-            <a href="/" class="flex items-center gap-2.5 shrink-0">
+            <a href="{{ url('/#beranda') }}" class="flex items-center gap-2.5 shrink-0">
 
                 <div class="w-10 h-10 rounded-xl bg-indigo-600
                     flex items-center justify-center
@@ -55,29 +52,18 @@
             </a>
 
 
-
-            <!-- ================================= -->
             <!-- DESKTOP NAVIGATION -->
-            <!-- ================================= -->
-
             <div class="hidden xl:flex items-center justify-center gap-7">
 
-                <a href="/"
-                   class="relative text-[12px] font-semibold
-                   text-indigo-600 whitespace-nowrap
-                   py-2">
+                <a href="{{ url('/#beranda') }}"
+                   class="text-[12px] font-semibold
+                   text-indigo-600 whitespace-nowrap py-2">
 
                     Beranda
 
-                    <span class="absolute -bottom-[2px]
-                        left-0 right-0 h-[2px]
-                        bg-indigo-600 rounded-full">
-                    </span>
-
                 </a>
 
-
-                <a href="#fitur"
+                <a href="{{ url('/#fitur') }}"
                    class="text-[12px] font-medium
                    text-slate-500 hover:text-indigo-600
                    transition whitespace-nowrap">
@@ -86,8 +72,7 @@
 
                 </a>
 
-
-                <a href="#katalog"
+                <a href="{{ url('/#katalog') }}"
                    class="text-[12px] font-medium
                    text-slate-500 hover:text-indigo-600
                    transition whitespace-nowrap">
@@ -96,8 +81,7 @@
 
                 </a>
 
-
-                <a href="#peminjaman"
+                <a href="{{ url('/#peminjaman') }}"
                    class="text-[12px] font-medium
                    text-slate-500 hover:text-indigo-600
                    transition whitespace-nowrap">
@@ -105,69 +89,18 @@
                     Alur Peminjaman
 
                 </a>
-
-
-                <a href="#status"
-                   class="text-[12px] font-medium
-                   text-slate-500 hover:text-indigo-600
-                   transition whitespace-nowrap">
-
-                    Lacak Status
-
-                </a>
+ 
 
             </div>
 
 
-
-            <!-- ================================= -->
             <!-- RIGHT ACTIONS -->
-            <!-- ================================= -->
-
             <div class="flex items-center justify-end gap-3">
 
-                <!-- SEARCH -->
-                <div class="hidden md:block relative">
-
-                    <input
-                        type="text"
-                        placeholder="Cari sarana lab..."
-                        class="w-[155px] h-9
-                        pl-9 pr-3
-                        text-[11px] text-slate-700
-                        placeholder:text-slate-400
-                        bg-slate-50
-                        border border-slate-200
-                        rounded-lg outline-none
-                        focus:bg-white
-                        focus:border-indigo-400
-                        focus:ring-2 focus:ring-indigo-100
-                        transition"
-                    >
-
-                    <svg class="absolute left-3 top-1/2
-                        -translate-y-1/2
-                        w-4 h-4 text-slate-400"
-                         fill="none"
-                         stroke="currentColor"
-                         viewBox="0 0 24 24">
-
-                        <circle cx="11" cy="11" r="7"
-                                stroke-width="1.8"/>
-
-                        <path d="m16 16 4 4"
-                              stroke-width="1.8"
-                              stroke-linecap="round"/>
-
-                    </svg>
-
-                </div>
-
-
+               
 
                 <!-- ADMIN BUTTON -->
-
-                <a href="/admin"
+                <a href="{{ route('admin.login') }}"
                    class="inline-flex items-center
                    justify-center gap-2
                    h-10 px-4
@@ -200,9 +133,7 @@
                 </a>
 
 
-
                 <!-- MOBILE MENU BUTTON -->
-
                 <button
                     type="button"
                     id="menu-toggle"
@@ -234,46 +165,42 @@
         </div>
 
 
-
-        <!-- ================================= -->
         <!-- MOBILE NAVIGATION -->
-        <!-- ================================= -->
-
         <div id="mobile-menu"
              class="hidden xl:hidden
              border-t border-slate-100
              py-5 space-y-4">
 
-            <a href="/"
-               class="block text-sm font-semibold text-indigo-600">
+            <a href="{{ url('/#beranda') }}"
+               class="mobile-nav-link block text-sm font-semibold text-indigo-600">
 
                 Beranda
 
             </a>
 
-            <a href="#fitur"
-               class="block text-sm font-medium text-slate-600 hover:text-indigo-600">
+            <a href="{{ url('/#fitur') }}"
+               class="mobile-nav-link block text-sm font-medium text-slate-600 hover:text-indigo-600">
 
                 Fitur Utama
 
             </a>
 
-            <a href="#katalog"
-               class="block text-sm font-medium text-slate-600 hover:text-indigo-600">
+            <a href="{{ url('/#katalog') }}"
+               class="mobile-nav-link block text-sm font-medium text-slate-600 hover:text-indigo-600">
 
                 Katalog & Kategori
 
             </a>
 
-            <a href="#peminjaman"
-               class="block text-sm font-medium text-slate-600 hover:text-indigo-600">
+            <a href="{{ url('/#peminjaman') }}"
+               class="mobile-nav-link block text-sm font-medium text-slate-600 hover:text-indigo-600">
 
                 Alur Peminjaman
 
             </a>
 
-            <a href="#status"
-               class="block text-sm font-medium text-slate-600 hover:text-indigo-600">
+            <a href="{{ url('/#status') }}"
+               class="mobile-nav-link block text-sm font-medium text-slate-600 hover:text-indigo-600">
 
                 Lacak Status
 
@@ -281,7 +208,6 @@
 
 
             <!-- MOBILE SEARCH -->
-
             <div class="relative pt-2">
 
                 <input
@@ -314,8 +240,7 @@
 
 
             <!-- MOBILE ADMIN BUTTON -->
-
-            <a href="/admin"
+            <a href="{{ route('admin.login') }}"
                class="flex items-center justify-center
                gap-2 w-full h-10
                bg-indigo-700 hover:bg-indigo-800
@@ -333,21 +258,40 @@
 </nav>
 
 
-<!-- ================================= -->
-<!-- MOBILE MENU SCRIPT -->
-<!-- ================================= -->
-
+<!-- NAVBAR SCRIPT -->
 <script>
+    document.addEventListener('DOMContentLoaded', function () {
 
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
 
-    menuToggle.addEventListener('click', function () {
+        if (!menuToggle || !mobileMenu) {
+            return;
+        }
 
-        const isHidden = mobileMenu.classList.toggle('hidden');
+        // Toggle menu mobile
+        menuToggle.addEventListener('click', function () {
 
-        this.setAttribute('aria-expanded', !isHidden);
+            const isHidden = mobileMenu.classList.toggle('hidden');
+
+            this.setAttribute('aria-expanded', String(!isHidden));
+
+        });
+
+        // Tutup menu mobile setelah link section diklik
+        const mobileLinks = mobileMenu.querySelectorAll('.mobile-nav-link');
+
+        mobileLinks.forEach(function (link) {
+
+            link.addEventListener('click', function () {
+
+                mobileMenu.classList.add('hidden');
+
+                menuToggle.setAttribute('aria-expanded', 'false');
+
+            });
+
+        });
 
     });
-
 </script>

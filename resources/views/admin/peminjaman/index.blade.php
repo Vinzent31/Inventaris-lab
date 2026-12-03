@@ -1,3 +1,4 @@
+
 @extends('admin.layouts.app')
 
 @section('title', 'Manajemen Peminjaman')
@@ -317,6 +318,18 @@
         color: #ffffff;
     }
 
+    .btn-aksi-sq.delete-btn {
+        background: #fef2f2;
+        border-color: #fecaca;
+        color: #dc2626;
+    }
+
+    .btn-aksi-sq.delete-btn:hover {
+        background: #dc2626;
+        border-color: #dc2626;
+        color: #ffffff;
+    }
+
     .footer-peminjaman {
         padding: 12px 16px;
         display: flex;
@@ -351,6 +364,7 @@
         .sirkulasi-banner {
             flex-direction: column;
         }
+
         .sirkulasi-actions {
             width: 100%;
             flex-direction: row;
@@ -362,9 +376,20 @@
 
 @section('content')
 
+{{-- ALERT SUKSES --}}
 @if(session('success'))
     <div class="alert alert-success alert-dismissible fade show py-2 px-3 small mb-3" role="alert">
-        <i class="fa-solid fa-circle-check me-1"></i> {{ session('success') }}
+        <i class="fa-solid fa-circle-check me-1"></i>
+        {{ session('success') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+@endif
+
+{{-- ALERT ERROR --}}
+@if(session('error'))
+    <div class="alert alert-danger alert-dismissible fade show py-2 px-3 small mb-3" role="alert">
+        <i class="fa-solid fa-triangle-exclamation me-1"></i>
+        {{ session('error') }}
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
 @endif
@@ -381,6 +406,7 @@
     </div>
 @endif
 
+{{-- BANNER --}}
 <div class="sirkulasi-banner">
     <div>
         <div class="sirkulasi-badge">MODUL SIRKULASI V2</div>
@@ -392,78 +418,100 @@
 
     <div class="sirkulasi-actions">
         <a href="{{ route('admin.peminjaman.create') }}" class="btn-ajukan-blue">
-            <i class="fa-solid fa-circle-plus"></i> + Ajukan Peminjaman Baru
+            <i class="fa-solid fa-circle-plus"></i> Ajukan Peminjaman Baru
         </a>
-        <button type="button" class="btn-sirkulasi-light" onclick="document.getElementById('cariPeminjaman').focus()">
-            <i class="fa-solid fa-qrcode"></i> Scan Barcode / QR Alat
-        </button>
+
         <button type="button" class="btn-sirkulasi-light" id="btnEksporPeminjaman">
             <i class="fa-solid fa-arrow-up-from-bracket"></i> Ekspor Laporan
         </button>
     </div>
 </div>
 
+{{-- PANEL FILTER DAN TAB --}}
 <div class="panel-sirkulasi">
+
     <div class="tabs-top">
         <div class="d-flex align-items-center gap-2 flex-wrap">
+
             <a href="{{ route('admin.peminjaman.index', array_merge(request()->except('tab', 'page'), ['tab' => 'semua'])) }}"
                class="tab-pill {{ ($tab ?? 'semua') === 'semua' ? 'active' : '' }}">
-                Semua Peminjaman <span class="tab-num">{{ $counts['semua'] ?? 0 }}</span>
+                Semua Peminjaman
+                <span class="tab-num">{{ $counts['semua'] ?? 0 }}</span>
             </a>
-            <a href="{{ route('admin.peminjaman.index', array_merge(request()->except('tab', 'page'), ['tab' => 'menunggu'])) }}"
-               class="tab-pill {{ ($tab ?? '') === 'menunggu' ? 'active' : '' }}">
-                Menunggu Persetujuan <span class="tab-num amber">{{ $counts['menunggu'] ?? 0 }}</span>
-            </a>
+
             <a href="{{ route('admin.peminjaman.index', array_merge(request()->except('tab', 'page'), ['tab' => 'aktif'])) }}"
                class="tab-pill {{ ($tab ?? '') === 'aktif' ? 'active' : '' }}">
-                Aktif Dipinjam <span class="tab-num blue">{{ $counts['aktif'] ?? 0 }}</span>
+                Aktif Dipinjam
+                <span class="tab-num blue">{{ $counts['aktif'] ?? 0 }}</span>
             </a>
-            <a href="{{ route('admin.peminjaman.index', array_merge(request()->except('tab', 'page'), ['tab' => 'terlambat'])) }}"
-               class="tab-pill {{ ($tab ?? '') === 'terlambat' ? 'active' : '' }}">
-                Overdue / Terlambat <span class="tab-num red">{{ $counts['terlambat'] ?? 0 }}</span>
+
+            <a href="{{ route('admin.peminjaman.index', array_merge(request()->except('tab', 'page'), ['tab' => 'dikembalikan'])) }}"
+               class="tab-pill {{ ($tab ?? '') === 'dikembalikan' ? 'active' : '' }}">
+                Dikembalikan
+                <span class="tab-num">{{ $counts['dikembalikan'] ?? 0 }}</span>
             </a>
+
         </div>
 
-        <div class="d-flex align-items-center gap-1 text-muted small">
-            <span>Tampilan:</span>
-            <span class="btn-aksi-sq blue-solid"><i class="fa-solid fa-list"></i></span>
-            <span class="btn-aksi-sq"><i class="fa-solid fa-border-all"></i></span>
-        </div>
+     
     </div>
 
-    <form action="{{ route('admin.peminjaman.index') }}" method="GET" class="filter-sirkulasi" id="filterPeminjamanForm">
+    {{-- FORM FILTER --}}
+    <form action="{{ route('admin.peminjaman.index') }}"
+          method="GET"
+          class="filter-sirkulasi"
+          id="filterPeminjamanForm">
+
         @if(request('tab'))
             <input type="hidden" name="tab" value="{{ request('tab') }}">
         @endif
+
         @if(request('per_page'))
             <input type="hidden" name="per_page" value="{{ request('per_page') }}">
         @endif
 
         <div class="search-sirkulasi">
             <i class="fa-solid fa-magnifying-glass"></i>
+
             <input type="text"
                    id="cariPeminjaman"
                    name="q"
                    value="{{ request('q') }}"
-                   placeholder="Cari nama peminjam, NIS/NIP, kode aset, atau nama alat...">
+                   placeholder="Cari nama peminjam">
         </div>
 
         <select name="status" class="ctrl-sirkulasi" onchange="this.form.submit()">
             <option value="">Status: Semua</option>
-            <option value="Sedang Dipinjam" {{ request('status') === 'Sedang Dipinjam' ? 'selected' : '' }}>Sedang Dipinjam</option>
-            <option value="Menunggu Approval" {{ request('status') === 'Menunggu Approval' ? 'selected' : '' }}>Menunggu Approval</option>
-            <option value="Ditolak" {{ request('status') === 'Ditolak' ? 'selected' : '' }}>Ditolak</option>
-            <option value="Selesai" {{ request('status') === 'Selesai' ? 'selected' : '' }}>Selesai</option>
+
+            <option value="dipinjam"
+                {{ request('status') === 'dipinjam' ? 'selected' : '' }}>
+                Dipinjam
+            </option>
+
+            <option value="dikembalikan"
+                {{ request('status') === 'dikembalikan' ? 'selected' : '' }}>
+                Dikembalikan
+            </option>
         </select>
 
-        <button type="submit" class="btn btn-primary btn-sm">Cari</button>
-        <a href="{{ route('admin.peminjaman.index') }}" class="btn btn-light btn-sm border">Reset</a>
+        <button type="submit" class="btn btn-primary btn-sm">
+            Cari
+        </button>
+
+        <a href="{{ route('admin.peminjaman.index') }}"
+           class="btn btn-light btn-sm border">
+            Reset
+        </a>
     </form>
 </div>
 
+{{-- TABEL PEMINJAMAN --}}
 <div class="tabel-sirkulasi-card">
+
     <div class="table-responsive">
+
         <table class="tbl-peminjaman" id="tabelPeminjaman">
+
             <thead>
                 <tr>
                     <th>KODE &amp; PEMINJAM</th>
@@ -473,223 +521,453 @@
                     <th>AKSI</th>
                 </tr>
             </thead>
+
             <tbody>
+
                 @forelse($peminjamans as $row)
+
                     @php
                         $namaPeminjam = $row->nama_peminjam ?? 'Peminjam';
+
                         $parts = preg_split('/\s+/', trim($namaPeminjam));
-                        $inisial = strtoupper(substr($parts[0] ?? 'P', 0, 1) . substr($parts[1] ?? ($parts[0] ?? 'M'), 0, 1));
 
-                        $statusRaw = $row->status_peminjaman ?? (!is_null($row->waktu_pengembalian) ? 'dikembalikan' : 'dipinjam');
-                        $isMenunggu = $statusRaw === 'menunggu_approval';
-                        $isDitolak  = $statusRaw === 'ditolak';
-                        $isSelesai  = !is_null($row->waktu_pengembalian) || $statusRaw === 'dikembalikan';
-                        $isOverdue  = !$isSelesai && !$isMenunggu && !$isDitolak
-                            && !empty($row->waktu_peminjaman)
-                            && \Illuminate\Support\Carbon::parse($row->waktu_peminjaman)->lt(now()->subDays(3));
+                        $inisial = strtoupper(
+                            substr($parts[0] ?? 'P', 0, 1) .
+                            substr($parts[1] ?? ($parts[0] ?? 'M'), 0, 1)
+                        );
 
-                        $pillClass = match(true) {
-                            $isMenunggu => 'p-menunggu',
-                            $isDitolak  => 'p-terlambat',
-                            $isSelesai  => 'p-selesai',
-                            $isOverdue  => 'p-terlambat',
-                            default     => 'p-aktif',
-                        };
+                        $statusRaw = strtolower($row->status_peminjaman ?? 'dipinjam');
 
-                        $statusLabel = match(true) {
-                            $isMenunggu => 'Menunggu Approval',
-                            $isDitolak  => 'Ditolak',
-                            $isSelesai  => 'Selesai (Dikembalikan)',
-                            $isOverdue  => 'Perlu Cek / Terlambat',
-                            default     => 'Sedang Dipinjam',
-                        };
+                        $isSelesai = $statusRaw === 'dikembalikan'
+                            || !is_null($row->waktu_pengembalian);
+
+                        $tglPinjam = !empty($row->waktu_peminjaman)
+                            ? \Illuminate\Support\Carbon::parse($row->waktu_peminjaman)
+                            : null;
+
+                        $tglKembali = !empty($row->waktu_pengembalian)
+                            ? \Illuminate\Support\Carbon::parse($row->waktu_pengembalian)
+                            : null;
+
+                        $isOverdue = !$isSelesai
+                            && $tglPinjam
+                            && $tglPinjam->lt(now()->subDays(3));
+
+                        $pillClass = $isSelesai
+                            ? 'p-selesai'
+                            : ($isOverdue ? 'p-terlambat' : 'p-aktif');
+
+                        $statusLabel = $isSelesai
+                            ? 'Dikembalikan'
+                            : 'Dipinjam';
 
                         $namaBarang = $row->barang->nama_barang ?? 'Barang Lab';
-                        $ruangNama  = $row->barang->ruang->nama_ruangan ?? '-';
-                        $kodeAset   = 'BRG-' . str_pad((string) ($row->id_barang ?? 0), 3, '0', STR_PAD_LEFT);
 
-                        $tglPinjam  = !empty($row->waktu_peminjaman) ? \Illuminate\Support\Carbon::parse($row->waktu_peminjaman) : null;
-                        $tglKembali = !empty($row->waktu_pengembalian) ? \Illuminate\Support\Carbon::parse($row->waktu_pengembalian) : null;
+                        $ruangNama = $row->barang->ruang->nama_ruangan ?? '-';
 
-                        $identitasExtra = collect([$row->nis ?? null, $row->kelas_jurusan ?? null])->filter()->implode(' • ');
+                        $kodeAset = 'BRG-' . str_pad(
+                            (string) ($row->id_barang ?? 0),
+                            3,
+                            '0',
+                            STR_PAD_LEFT
+                        );
+
+                        $identitasExtra = collect([
+                            $row->nis ?? null,
+                            $row->kelas_jurusan ?? null
+                        ])->filter()->implode(' • ');
 
                         $infoDenda = $row->hitungDenda();
-                        $hariTelat = $infoDenda['hari'];
-                        $nominalDenda = $infoDenda['denda'];
-                    @endphp
-                    <tr class="{{ $isOverdue ? 'is-overdue' : '' }}">
-                        <td><input type="checkbox" class="check-pjm"></td>
 
+                        $hariTelat = $infoDenda['hari'] ?? 0;
+                        $nominalDenda = $infoDenda['denda'] ?? 0;
+                    @endphp
+
+                    <tr class="{{ $isOverdue ? 'is-overdue' : '' }}">
+
+                        {{-- KODE DAN IDENTITAS PEMINJAM --}}
+                        {{-- Checkbox lama sudah dihapus --}}
                         <td>
                             <div class="d-flex align-items-center gap-2">
-                                <div class="inisial-bulat">{{ $inisial }}</div>
+
+                                <div class="inisial-bulat">
+                                    {{ $inisial }}
+                                </div>
+
                                 <div>
-                                    <div class="fw-bold text-dark nama-pjm-val">{{ $namaPeminjam }}</div>
+                                    <div class="fw-bold text-dark nama-pjm-val">
+                                        {{ $namaPeminjam }}
+                                    </div>
+
                                     <div class="text-muted" style="font-size: 10px;">
                                         ID #{{ $row->id_peminjaman }}
+
                                         @if($identitasExtra !== '')
                                             • {{ $identitasExtra }}
                                         @endif
                                     </div>
                                 </div>
+
                             </div>
                         </td>
 
+                        {{-- ASET INVENTARIS --}}
                         <td>
-                            <div class="kode-aset-badge kode-pjm-val">{{ $kodeAset }}</div>
-                            <div class="fw-bold text-dark barang-pjm-val">{{ $namaBarang }}</div>
-                            <div class="text-muted" style="font-size: 10px;">{{ $row->jumlah_barang }} Unit • {{ $ruangNama }}</div>
+                            <div class="kode-aset-badge kode-pjm-val">
+                                {{ $kodeAset }}
+                            </div>
+
+                            <div class="fw-bold text-dark barang-pjm-val">
+                                {{ $namaBarang }}
+                            </div>
+
+                            <div class="text-muted" style="font-size: 10px;">
+                                {{ $row->jumlah_barang }} Unit • {{ $ruangNama }}
+                            </div>
                         </td>
 
+                        {{-- JADWAL DAN DURASI --}}
                         <td>
-                            <div class="fw-semibold {{ $isOverdue ? 'text-danger' : 'text-dark' }}" style="font-size: 10.5px;">
-                                Pinjam: {{ $tglPinjam ? $tglPinjam->format('d M Y, H:i') : '-' }}
+                            <div class="fw-semibold {{ $isOverdue ? 'text-danger' : 'text-dark' }}"
+                                 style="font-size: 10.5px;">
+
+                                Pinjam:
+                                {{ $tglPinjam ? $tglPinjam->format('d M Y, H:i') : '-' }}
+
                                 @if($nominalDenda > 0)
-                                    <div class="text-danger fw-bold mt-1" style="font-size: 10px;">
-                                        Denda ({{ $hariTelat }} hr): Rp {{ number_format($nominalDenda, 0, ',', '.') }}
+                                    <div class="text-danger fw-bold mt-1"
+                                         style="font-size: 10px;">
+                                        Denda ({{ $hariTelat }} hr):
+                                        Rp {{ number_format($nominalDenda, 0, ',', '.') }}
                                     </div>
                                 @endif
                             </div>
+
                             <div class="text-muted" style="font-size: 10px;">
-                                Kembali: {{ $tglKembali ? $tglKembali->format('d M Y, H:i') : ($isMenunggu ? 'Menunggu approval' : ($isDitolak ? 'Dibatalkan' : 'Belum dikembalikan')) }}
+                                Kembali:
+                                {{ $tglKembali
+                                    ? $tglKembali->format('d M Y, H:i')
+                                    : 'Belum dikembalikan' }}
                             </div>
                         </td>
 
+                        {{-- STATUS --}}
                         <td>
                             <span class="pill-pinjam {{ $pillClass }} status-pjm-val">
                                 <span style="width:5px;height:5px;border-radius:50%;background:currentColor;"></span>
+
                                 {{ $statusLabel }}
+
+                                @if($isOverdue)
+                                    <span style="font-size:9px;">• Terlambat</span>
+                                @endif
                             </span>
                         </td>
 
+                        {{-- AKSI --}}
                         <td>
                             <div class="d-flex align-items-center gap-1">
-                                @if($isMenunggu)
-                                    <form action="{{ route('admin.peminjaman.approve', $row->id_peminjaman) }}" method="POST" class="d-inline">
-                                        @csrf
-                                        @method('PATCH')
-                                        <button type="submit" class="btn-aksi-sq approve-btn" title="Setujui (Approval)">
-                                            <i class="fa-solid fa-check"></i>
-                                        </button>
-                                    </form>
 
-                                    <form action="{{ route('admin.peminjaman.tolak', $row->id_peminjaman) }}"
-                                          method="POST"
-                                          class="d-inline"
-                                          onsubmit="return confirm('Tolak permohonan peminjaman ini?')">
+                                @if(!$isSelesai)
+
+                                    {{-- Tombol pengembalian --}}
+                                    <form
+                                        action="{{ route('admin.peminjaman.kembalikan', $row->id_peminjaman) }}"
+                                        method="POST"
+                                        class="d-inline"
+                                        onsubmit="return confirm('Tandai peminjaman ini sudah dikembalikan? Stok barang akan ditambahkan kembali.')"
+                                    >
                                         @csrf
                                         @method('PATCH')
-                                        <button type="submit" class="btn-aksi-sq tolak-btn" title="Tolak Peminjaman">
-                                            <i class="fa-solid fa-xmark"></i>
-                                        </button>
-                                    </form>
-                                @elseif(!$isSelesai && !$isDitolak)
-                                    <form action="{{ route('admin.peminjaman.kembalikan', $row->id_peminjaman) }}" method="POST" class="d-inline">
-                                        @csrf
-                                        @method('PATCH')
-                                        <button type="submit" class="btn-aksi-sq blue-solid" title="Tandai Dikembalikan">
+
+                                        <button type="submit"
+                                                class="btn-aksi-sq blue-solid"
+                                                title="Tandai Dikembalikan">
                                             <i class="fa-solid fa-box-archive"></i>
                                         </button>
                                     </form>
+
                                 @else
-                                    <button type="button" class="btn-aksi-sq" title="Cetak Bukti" onclick="window.print()">
-                                        <i class="fa-solid fa-print"></i>
-                                    </button>
+
+                                    {{-- Tombol hapus setelah dikembalikan --}}
+                                    <form
+                                        action="{{ route('admin.peminjaman.destroy', $row->id_peminjaman) }}"
+                                        method="POST"
+                                        class="d-inline"
+                                        onsubmit="return confirm('Yakin ingin menghapus data peminjaman ini secara permanen?')"
+                                    >
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit"
+                                                class="btn-aksi-sq delete-btn"
+                                                title="Hapus Peminjaman">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </form>
+
                                 @endif
+
                             </div>
                         </td>
+
                     </tr>
+
                 @empty
+
                     <tr>
-                        <td colspan="6" class="text-center py-4 text-muted">
+                        <td colspan="5" class="text-center py-4 text-muted">
                             Belum ada data peminjaman di database.
                         </td>
                     </tr>
+
                 @endforelse
+
             </tbody>
         </table>
+
     </div>
 
+    {{-- FOOTER TABEL --}}
     <div class="footer-peminjaman">
+
         <div class="d-flex align-items-center gap-3 flex-wrap">
+
             <span>
-                Menampilkan <strong>{{ $peminjamans->firstItem() ?? 0 }} - {{ $peminjamans->lastItem() ?? 0 }}</strong>
-                dari <strong>{{ $peminjamans->total() }}</strong> total transaksi
+                Menampilkan
+                <strong>
+                    {{ $peminjamans->firstItem() ?? 0 }} -
+                    {{ $peminjamans->lastItem() ?? 0 }}
+                </strong>
+
+                dari
+                <strong>{{ $peminjamans->total() }}</strong>
+                total transaksi
             </span>
 
             <span>
                 Baris per halaman:
+
                 <select id="perPagePjm" class="ctrl-sirkulasi py-1 px-2 ms-1">
+
                     @foreach([5, 10, 25, 50] as $pp)
-                        <option value="{{ $pp }}" {{ (int) request('per_page', 10) === $pp ? 'selected' : '' }}>{{ $pp }}</option>
+
+                        <option value="{{ $pp }}"
+                            {{ (int) request('per_page', 10) === $pp ? 'selected' : '' }}>
+                            {{ $pp }}
+                        </option>
+
                     @endforeach
+
                 </select>
             </span>
+
         </div>
 
         {{ $peminjamans->links('pagination::bootstrap-5') }}
+
     </div>
+
 </div>
 
 @endsection
+
 @push('scripts')
+
+{{-- Library Excel XLSX --}}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
 <script>
-    const checkAllPjm = document.getElementById('checkAllPjm');
-    if (checkAllPjm) {
-        checkAllPjm.addEventListener('change', function () {
-            document.querySelectorAll('.check-pjm').forEach(c => c.checked = this.checked);
-        });
-    }
+
+    // ==========================================
+    // PER PAGE
+    // ==========================================
 
     const perPagePjm = document.getElementById('perPagePjm');
     const filterPjmForm = document.getElementById('filterPeminjamanForm');
+
     if (perPagePjm && filterPjmForm) {
+
         perPagePjm.addEventListener('change', function () {
+
             let inputPp = filterPjmForm.querySelector('input[name="per_page"]');
+
             if (!inputPp) {
+
                 inputPp = document.createElement('input');
+
                 inputPp.type = 'hidden';
                 inputPp.name = 'per_page';
+
                 filterPjmForm.appendChild(inputPp);
             }
+
             inputPp.value = this.value;
+
             filterPjmForm.submit();
         });
     }
 
+
+    // ==========================================
+    // EXPORT EXCEL XLSX
+    // ==========================================
+
     const btnEksporPjm = document.getElementById('btnEksporPeminjaman');
+
     if (btnEksporPjm) {
+
         btnEksporPjm.addEventListener('click', function () {
-            const rows = document.querySelectorAll('#tabelPeminjaman tbody tr');
-            const csv = ['Peminjam,Kode Aset,Barang,Status'];
+
+            if (typeof XLSX === 'undefined') {
+
+                alert('Library Excel gagal dimuat. Periksa koneksi internet.');
+
+                return;
+            }
+
+            const rows = document.querySelectorAll(
+                '#tabelPeminjaman tbody tr'
+            );
+
+            const dataExcel = [
+
+                [
+                    'ID Peminjaman',
+                    'Nama Peminjam',
+                    'Kode Aset',
+                    'Nama Barang',
+                    'Jadwal Peminjaman',
+                    'Waktu Pengembalian',
+                    'Status'
+                ]
+
+            ];
+
             rows.forEach(tr => {
-                const nama = tr.querySelector('.nama-pjm-val')?.textContent.trim();
-                if (!nama) return;
-                const kode = tr.querySelector('.kode-pjm-val')?.textContent.trim() || '';
-                const brg  = tr.querySelector('.barang-pjm-val')?.textContent.trim() || '';
-                const st   = tr.querySelector('.status-pjm-val')?.textContent.trim() || '';
-                csv.push(`"${nama}","${kode}","${brg}","${st}"`);
+
+                // Abaikan baris kosong
+                if (tr.querySelector('td[colspan]')) {
+                    return;
+                }
+
+                const nama = tr.querySelector('.nama-pjm-val')
+                    ?.textContent.trim();
+
+                if (!nama) {
+                    return;
+                }
+
+                const idText = tr.cells[0]?.innerText.trim() || '';
+
+                const id = idText.match(/ID\s*#(\d+)/)?.[1] || '';
+
+                const kode = tr.querySelector('.kode-pjm-val')
+                    ?.textContent.trim() || '';
+
+                const barang = tr.querySelector('.barang-pjm-val')
+                    ?.textContent.trim() || '';
+
+                const jadwal = tr.cells[2]?.innerText
+                    .replace(/\s+/g, ' ')
+                    .trim() || '';
+
+                const status = tr.querySelector('.status-pjm-val')
+                    ?.textContent.trim() || '';
+
+                dataExcel.push([
+
+                    id,
+                    nama,
+                    kode,
+                    barang,
+                    jadwal,
+                    status.includes('Dikembalikan')
+                        ? 'Dikembalikan'
+                        : 'Dipinjam'
+
+                ]);
             });
-            const blob = new Blob([csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'data-peminjaman.csv';
-            a.click();
+
+            if (dataExcel.length === 1) {
+
+                alert('Tidak ada data peminjaman untuk diekspor.');
+
+                return;
+            }
+
+            // Membuat worksheet
+            const worksheet = XLSX.utils.aoa_to_sheet(dataExcel);
+
+            // Lebar kolom
+            worksheet['!cols'] = [
+                { wch: 15 },
+                { wch: 25 },
+                { wch: 15 },
+                { wch: 25 },
+                { wch: 30 },
+                { wch: 25 },
+                { wch: 18 }
+            ];
+
+            // Membuat workbook
+            const workbook = XLSX.utils.book_new();
+
+            XLSX.utils.book_append_sheet(
+                workbook,
+                worksheet,
+                'Data Peminjaman'
+            );
+
+            // Tanggal lokal
+            const now = new Date();
+
+            const tanggal = [
+                now.getFullYear(),
+                String(now.getMonth() + 1).padStart(2, '0'),
+                String(now.getDate()).padStart(2, '0')
+            ].join('-');
+
+            // Download file Excel
+            XLSX.writeFile(
+                workbook,
+                `Laporan_Peminjaman_${tanggal}.xlsx`
+            );
+
         });
     }
+
+
+    // ==========================================
+    // PENCARIAN TABEL
+    // ==========================================
 
     const inputCariPjm = document.getElementById('cariPeminjaman');
+
     if (inputCariPjm) {
+
         inputCariPjm.addEventListener('input', function () {
+
             const term = this.value.toLowerCase().trim();
-            const rows = document.querySelectorAll('#tabelPeminjaman tbody tr');
+
+            const rows = document.querySelectorAll(
+                '#tabelPeminjaman tbody tr'
+            );
 
             rows.forEach(tr => {
-                if (tr.querySelector('td[colspan]')) return;
+
+                if (tr.querySelector('td[colspan]')) {
+                    return;
+                }
+
                 const text = tr.textContent.toLowerCase();
+
                 tr.style.display = text.includes(term) ? '' : 'none';
+
             });
         });
     }
+
 </script>
+
 @endpush

@@ -24,6 +24,12 @@
             }
         }
     </script>
+    <style>
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 20px;
+    }
+</style>
 
     <!-- GOOGLE FONT -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -246,7 +252,7 @@
                             <h2 class="text-3xl lg:text-4xl
                                 font-extrabold text-slate-900">
 
-                                1,240+
+                                50+
 
                             </h2>
 
@@ -638,23 +644,6 @@
 
                         <!-- NOTIFICATION TEXT -->
 
-                        <div>
-
-                            <h4 class="text-xs
-                                font-bold text-slate-800">
-
-                                QR Check-in Siap
-
-                            </h4>
-
-                            <p class="text-[10px]
-                                text-slate-400 mt-1">
-
-                                Scan & langsung bawa alat
-
-                            </p>
-
-                        </div>
 
 
                     </div>
@@ -726,95 +715,10 @@
         <!-- FEATURE CARDS -->
         <!-- ===================================== -->
 
-        <div class="grid grid-cols-1 sm:grid-cols-2
-            lg:grid-cols-4 gap-5 mt-10">
+       <div class="flex flex-wrap justify-center
+    gap-5 mt-10">
 
-
-            <!-- ================================= -->
-            <!-- CARD 1 : PENDATAAN & QR CODE -->
-            <!-- ================================= -->
-
-            <div class="group flex flex-col
-                bg-slate-50/80
-                border border-slate-200/80
-                rounded-2xl p-5
-                hover:bg-white
-                hover:border-blue-200
-                hover:shadow-xl hover:shadow-blue-100/50
-                hover:-translate-y-1
-                transition-all duration-300">
-
-
-                <!-- ICON -->
-                <div class="w-11 h-11
-                    flex items-center justify-center
-                    bg-blue-100 rounded-xl
-                    text-blue-600">
-
-                    <svg class="w-5 h-5"
-                         fill="none"
-                         stroke="currentColor"
-                         viewBox="0 0 24 24"
-                         stroke-width="1.8">
-
-                        <rect x="5" y="3" width="14" height="18"
-                              rx="2"/>
-
-                        <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              d="M9 3v3h6V3M9 11h6M9 15h6M9 18h3"/>
-
-                    </svg>
-
-                </div>
-
-
-                <!-- TITLE -->
-                <h3 class="text-base font-bold
-                    text-slate-900 mt-4">
-
-                    Pendataan & QR Code
-
-                </h3>
-
-
-                <!-- DESCRIPTION -->
-                <p class="text-xs text-slate-500
-                    leading-relaxed mt-2">
-
-                    Pendataan seluruh perangkat laboratorium
-                    komputer dengan QR Code unik untuk memudahkan
-                    identifikasi, pencarian, dan pelacakan aset.
-
-                </p>
-
-
-                <!-- LINK -->
-                <a href="#pendataan"
-                   class="inline-flex items-center
-                   gap-1 mt-auto pt-6
-                   text-[11px] font-semibold
-                   text-blue-600
-                   group-hover:text-blue-700 transition">
-
-                    Generate QR Code
-
-                    <svg class="w-3.5 h-3.5
-                        group-hover:translate-x-1 transition"
-                         fill="none"
-                         stroke="currentColor"
-                         viewBox="0 0 24 24">
-
-                        <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M5 12h14m-7-7 7 7-7 7"/>
-
-                    </svg>
-
-                </a>
-
-            </div>
+       
 
 
 
@@ -831,7 +735,8 @@
                 hover:border-violet-200
                 hover:shadow-xl hover:shadow-violet-100/50
                 hover:-translate-y-1
-                transition-all duration-300">
+                transition-all duration-300 w-full sm:w-[calc(50%-10px)]
+lg:w-[calc(25%-15px)] max-w-[320px]">
 
 
                 <!-- ICON -->
@@ -924,7 +829,8 @@
                 hover:border-sky-200
                 hover:shadow-xl hover:shadow-sky-100/50
                 hover:-translate-y-1
-                transition-all duration-300">
+                transition-all duration-300 w-full sm:w-[calc(50%-10px)]
+lg:w-[calc(25%-15px)] max-w-[320px]">
 
 
                 <!-- ICON -->
@@ -1014,7 +920,8 @@
                 hover:border-emerald-200
                 hover:shadow-xl hover:shadow-emerald-100/50
                 hover:-translate-y-1
-                transition-all duration-300">
+                transition-all duration-300 w-full sm:w-[calc(50%-10px)]
+lg:w-[calc(25%-15px)] max-w-[320px]">
 
 
                 <!-- ICON -->
@@ -1172,7 +1079,7 @@
                 <div class="relative h-40 overflow-hidden">
 
                     <img
-                        src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=85"
+                        src="{{ asset('images/gambar1.png') }}"
                         alt="Komputer dan workstation"
                         class="w-full h-full object-cover
                         group-hover:scale-105 transition-transform duration-500"
@@ -1253,14 +1160,7 @@
                         </span>
 
 
-                        <a href="#detail-komputer"
-                           class="text-[10px] font-bold
-                           text-blue-600 hover:text-blue-800
-                           whitespace-nowrap">
-
-                            Lihat Detail →
-
-                        </a>
+                       
 
                     </div>
 
@@ -1286,7 +1186,7 @@
                 <div class="relative h-40 overflow-hidden">
 
                     <img
-                        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=85"
+                        src="{{ asset('images/gambar2.png') }}"
                         alt="Monitor dan display"
                         class="w-full h-full object-cover
                         group-hover:scale-105 transition-transform duration-500"
@@ -1358,15 +1258,7 @@
                         </span>
 
 
-                        <a href="#detail-monitor"
-                           class="text-[10px] font-bold
-                           text-blue-600 hover:text-blue-800
-                           whitespace-nowrap">
-
-                            Lihat Detail →
-
-                        </a>
-
+                        
                     </div>
 
                 </div>
@@ -1391,7 +1283,7 @@
                 <div class="relative h-40 overflow-hidden">
 
                     <img
-                        src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=85"
+                        src="{{ asset('images/gambar3.png') }}"
                         alt="Komputer utama laboratorium"
                         class="w-full h-full object-cover
                         group-hover:scale-105 transition-transform duration-500"
@@ -1463,14 +1355,7 @@
                         </span>
 
 
-                        <a href="#detail-pc"
-                           class="text-[10px] font-bold
-                           text-blue-600 hover:text-blue-800
-                           whitespace-nowrap">
-
-                            Lihat Detail →
-
-                        </a>
+                       
 
                     </div>
 
@@ -1496,7 +1381,7 @@
                 <div class="relative h-40 overflow-hidden">
 
                     <img
-                        src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=85"
+                        src="{{ asset('images/gambar4.png') }}"
                         alt="Jaringan dan infrastruktur"
                         class="w-full h-full object-cover
                         group-hover:scale-105 transition-transform duration-500"
@@ -1568,14 +1453,7 @@
                         </span>
 
 
-                        <a href="#detail-jaringan"
-                           class="text-[10px] font-bold
-                           text-blue-600 hover:text-blue-800
-                           whitespace-nowrap">
-
-                            Lihat Detail →
-
-                        </a>
+                    
 
                     </div>
 
@@ -1601,7 +1479,7 @@
                 <div class="relative h-40 overflow-hidden">
 
                     <img
-                        src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=85"
+                        src="{{ asset('images/gambar5.png') }}"
                         alt="Audio dan multimedia"
                         class="w-full h-full object-cover
                         group-hover:scale-105 transition-transform duration-500"
@@ -1673,14 +1551,7 @@
                         </span>
 
 
-                        <a href="#detail-multimedia"
-                           class="text-[10px] font-bold
-                           text-blue-600 hover:text-blue-800
-                           whitespace-nowrap">
-
-                            Lihat Detail →
-
-                        </a>
+                       
 
                     </div>
 
@@ -1706,7 +1577,7 @@
                 <div class="relative h-40 overflow-hidden">
 
                     <img
-                        src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=85"
+                        src="{{ asset('images/gambar6.png') }}"
                         alt="Kamera dan webcam"
                         class="w-full h-full object-cover
                         group-hover:scale-105 transition-transform duration-500"
@@ -1778,15 +1649,7 @@
                         </span>
 
 
-                        <a href="#detail-kamera"
-                           class="text-[10px] font-bold
-                           text-blue-600 hover:text-blue-800
-                           whitespace-nowrap">
-
-                            Lihat Detail →
-
-                        </a>
-
+                       
                     </div>
 
                 </div>
@@ -1981,7 +1844,7 @@
                 <h3 class="text-base font-bold
                     text-slate-900 mt-5">
 
-                    Scan QR & Ambil Perangkat
+                    Ambil Perangkat
 
                 </h3>
 
@@ -2004,87 +1867,11 @@
 
 
 
-        <!-- ================================= -->
-        <!-- CALL TO ACTION -->
-        <!-- ================================= -->
-
-        <div class="relative overflow-hidden
-            mt-8 rounded-2xl
-            bg-gradient-to-r from-blue-700 to-indigo-700
-            p-6 md:p-8
-            shadow-lg shadow-indigo-200/60">
-
-
-            <!-- DECORATIVE CIRCLE -->
-            <div class="absolute -right-10 -top-20
-                w-56 h-56 rounded-full
-                border border-white/10">
-            </div>
-
-            <div class="absolute right-20 -bottom-32
-                w-56 h-56 rounded-full
-                border border-white/10">
-            </div>
+       
 
 
 
-            <!-- CONTENT -->
-            <div class="relative z-10
-                flex flex-col md:flex-row
-                md:items-center
-                justify-between gap-5">
-
-
-                <!-- TEXT -->
-                <div>
-
-                    <h3 class="text-base md:text-lg
-                        font-extrabold text-white">
-
-                        Butuh meminjam beberapa perangkat
-                        laboratorium sekaligus?
-
-                    </h3>
-
-
-                    <p class="text-xs text-blue-100
-                        leading-relaxed mt-2 max-w-xl">
-
-                        Ajukan peminjaman melalui sistem kami
-                        dan pantau status permintaan secara langsung.
-
-                    </p>
-
-                </div>
-
-
-
-                <!-- BUTTON -->
-                <a href="/peminjaman"
-                   class="inline-flex items-center
-                   justify-center gap-2
-                   bg-white hover:bg-blue-50
-                   text-indigo-700
-                   px-5 py-3 rounded-lg
-                   text-xs font-bold
-                   whitespace-nowrap
-                   transition shadow-sm">
-
-                    Hubungi Pengelola
-
-                    <svg class="w-4 h-4"
-                         fill="none"
-                         stroke="currentColor"
-                         viewBox="0 0 24 24">
-
-                        <path stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M5 12h14m-7-7 7 7-7 7"/>
-
-                    </svg>
-
-                </a>
+               
 
             </div>
 
@@ -2208,11 +1995,6 @@
                         </a>
                     </li>
 
-                    <li>
-                        <a href="#status" class="hover:text-indigo-400 transition">
-                            Lacak Status
-                        </a>
-                    </li>
 
                 </ul>
 

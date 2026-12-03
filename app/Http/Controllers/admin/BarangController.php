@@ -83,38 +83,39 @@ class BarangController extends Controller
             ->with('success', 'Barang berhasil ditambahkan.');
     }
 
-    public function update(Request $request, int $id)
-    {
-        $validated = $request->validate([
-            'id_ruang'          => 'required|integer|exists:ruang,id_ruang',
-            'nama_barang'       => 'required|string|max:150',
-            'jumlah_barang'     => 'required|integer|min:1',
-            'kondisi_barang'    => 'required|string|max:50',
-            'keterangan_barang' => 'nullable|string|max:255',
-        ]);
+    
+public function update(Request $request, int $id)
+{
+    $validated = $request->validate([
+        'id_ruang'          => 'required|integer|exists:ruang,id_ruang',
+        'nama_barang'       => 'required|string|max:150',
+        'jumlah_barang'     => 'required|integer|min:1',
+        'kondisi_barang'    => 'required|string|max:50',
+        'keterangan_barang' => 'nullable|string|max:255',
+    ]);
 
-        $barang = Barang::findOrFail($id);
+    $barang = Barang::findOrFail($id);
 
-        $barang->update([
-            'id_ruang'          => (int) $validated['id_ruang'],
-            'nama_barang'       => $validated['nama_barang'],
-            'jumlah_barang'     => (int) $validated['jumlah_barang'],
-            'kondisi_barang'    => $validated['kondisi_barang'],
-            'keterangan_barang' => $request->filled('keterangan_barang')
-                ? $request->input('keterangan_barang')
-                : null,
-        ]);
+    $barang->update([
+        'id_ruang'          => (int) $validated['id_ruang'],
+        'nama_barang'       => $validated['nama_barang'],
+        'jumlah_barang'     => (int) $validated['jumlah_barang'],
+        'kondisi_barang'    => $validated['kondisi_barang'],
+        'keterangan_barang' => $validated['keterangan_barang'] ?? null,
+    ]);
 
-        if ($request->filled('redirect_to_ruangan')) {
-            return redirect()
-                ->route('admin.ruangan.index', ['ruangan' => $validated['id_ruang']])
-                ->with('success', 'Data barang berhasil diperbarui.');
-        }
-
+    if ($request->filled('redirect_to_ruangan')) {
         return redirect()
-            ->route('admin.barang.index')
+            ->route('admin.ruangan.index', [
+                'ruangan' => $validated['id_ruang']
+            ])
             ->with('success', 'Data barang berhasil diperbarui.');
     }
+
+    return redirect()
+        ->route('admin.barang.index')
+        ->with('success', 'Data barang berhasil diperbarui.');
+}
 
     public function destroy(Request $request, int $id)
     {
